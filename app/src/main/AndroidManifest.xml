@@ -17,6 +17,18 @@
         <activity
             android:name=".ReportsActivity"
             android:label="@string/reports" />
+
+        <activity
+            android:name=".ProgramsActivity"
+            android:label="@string/programs" />
+
+        <activity
+            android:name=".CoursesActivity"
+            android:label="@string/courses" />
+
+        <activity
+            android:name=".FacultyActivity"
+            android:label="@string/faculty" />
     </application>
 
 </manifest>

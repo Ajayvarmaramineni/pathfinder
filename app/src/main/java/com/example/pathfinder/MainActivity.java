@@ -17,7 +17,10 @@ public class MainActivity extends Activity {
     // Every home button calls this; add an "else if" line here when your screen is ready
     public void open(View button) {
         int id = button.getId();
-        if (id == R.id.reports_btn) startActivity(new Intent(this, ReportsActivity.class));
+        if (id == R.id.programs_btn) startActivity(new Intent(this, ProgramsActivity.class));
+        else if (id == R.id.courses_btn) startActivity(new Intent(this, CoursesActivity.class));
+        else if (id == R.id.faculty_btn) startActivity(new Intent(this, FacultyActivity.class));
+        else if (id == R.id.reports_btn) startActivity(new Intent(this, ReportsActivity.class));
         else Toast.makeText(this, R.string.coming_soon, Toast.LENGTH_SHORT).show();
     }
 }
