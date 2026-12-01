@@ -137,6 +137,9 @@ public abstract class SQLCommand {
             SELECT DISTINCT substr(course_code, 1, instr(course_code, ' ') - 1) AS subject FROM Course WHERE instr(course_code, ' ') > 0
             UNION SELECT substr(course_code, 1, instr(course_code, ' ') - 1) FROM CourseCode ORDER BY 1""";
     public static final String LOCATIONS = "SELECT location_id, name FROM Location ORDER BY name";
+    public static final String BUILDINGS = "SELECT name FROM Location ORDER BY name";
+    public static final String RESOURCE_CATEGORIES = "SELECT DISTINCT category FROM Resource WHERE category IS NOT NULL AND category != '' ORDER BY category";
+    public static final String HOUSING_TYPES = "SELECT DISTINCT housing_type FROM ResidenceHall ORDER BY housing_type";
 
     // Dining maintenance form (last_verified comes from the DatePicker)
     public static final String INSERT_DINING =
