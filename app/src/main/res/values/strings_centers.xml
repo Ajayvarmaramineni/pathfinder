@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="choose_value">Please choose a value!</string>
+
+    <string-array name="center_modes">
+        <item>By term</item>
+        <item>By region</item>
+        <item>By director</item>
+    </string-array>
+    <string name="show_centers">Show Centers</string>
+    <string name="charts">Charts</string>
+    <string name="tap_center_hint">Tap a center to see who directs it.</string>
+    <string name="center_details">Project Center</string>
+    <string name="more_info">More Info</string>
+    <string name="directors_heading">Directors (%d)</string>
+    <string name="no_directors">No director is published for this center.</string>
+
+    <string name="any_category">Any category</string>
+    <string name="research_keyword_hint">Keyword, e.g. water (optional)</string>
+    <string name="tap_research_hint">Tap a center to open its web page.</string>
+    <string name="no_website">No web page is listed for this center.</string>
+
+    <string name="search_hint">Program, course, faculty, building...</string>
+    <string name="search_intro">Searches programs, courses, faculty, project and research centers, buildings and dining.</string>
+    <string name="keyword_too_short">Please enter at least %d characters!</string>
+    <string name="results_for">%1$d results for \"%2$s\"</string>
+    <string name="no_results">No results for \"%s\"</string>
+
+    <string name="chart_q3_title">Programs by degree type: %s</string>
+    <string name="chart_q13_title">Project centers per region</string>
+    <string name="chart_legend">Count</string>
+</resources>
