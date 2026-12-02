@@ -61,22 +61,33 @@ public abstract class SQLCommand {
             SELECT pc.name, pc.location_label, pc.region, pc.project_type
             FROM ProjectCenter pc JOIN ProjectCenterTerm t ON t.project_center_id = pc.project_center_id
             WHERE t.term = ? ORDER BY pc.region, pc.name""";
+    // Q9 Spinner: terms
+    public static final String TERMS = "SELECT DISTINCT term FROM ProjectCenterTerm ORDER BY term";
 
     // Q10 project centers in a region (? = region)
     public static final String Q10 = """
             SELECT name, city, country, project_type FROM ProjectCenter WHERE region = ? ORDER BY country, name""";
+    // Q10 Spinner: regions
+    public static final String REGIONS = "SELECT DISTINCT region FROM ProjectCenter WHERE region IS NOT NULL ORDER BY region";
 
     // Q11 directors of a project center (? = center name)
     public static final String Q11 = """
             SELECT pc.name AS center, f.name AS director, f.email, f.office
             FROM ProjectCenter pc JOIN ProjectCenterDirector pd ON pd.project_center_id = pc.project_center_id
             JOIN Faculty f ON f.faculty_id = pd.faculty_id WHERE pc.name = ? ORDER BY f.name""";
+    // Q11 center details (? = center name)
+    public static final String CENTER_DETAIL =
+            "SELECT location_label, region, project_type, description, website_url FROM ProjectCenter WHERE name = ?";
 
     // Q12 centers a faculty member directs (? = faculty name)
     public static final String Q12 = """
             SELECT pc.name AS center, pc.location_label, pc.project_type
             FROM Faculty f JOIN ProjectCenterDirector pd ON pd.faculty_id = f.faculty_id
             JOIN ProjectCenter pc ON pc.project_center_id = pd.project_center_id WHERE f.name = ? ORDER BY pc.name""";
+    // Q12 Spinner: directors
+    public static final String DIRECTORS = """
+            SELECT DISTINCT f.name FROM Faculty f
+            JOIN ProjectCenterDirector pd ON pd.faculty_id = f.faculty_id ORDER BY f.name""";
 
     // Q13 project centers per region (chart)
     public static final String Q13 = """
@@ -86,6 +97,9 @@ public abstract class SQLCommand {
     public static final String Q14 = """
             SELECT name, category, website_url FROM ResearchCenter
             WHERE category = ?1 OR name LIKE ?2 OR description LIKE ?2 ORDER BY name""";
+    // Q14 Spinner: research categories
+    public static final String RESEARCH_CATEGORIES =
+            "SELECT DISTINCT category FROM ResearchCenter WHERE category IS NOT NULL ORDER BY category";
 
     // Q15 keyword search across 8 tables (?1 = '%keyword%')
     public static final String Q15 = """
@@ -137,6 +151,9 @@ public abstract class SQLCommand {
             SELECT DISTINCT substr(course_code, 1, instr(course_code, ' ') - 1) AS subject FROM Course WHERE instr(course_code, ' ') > 0
             UNION SELECT substr(course_code, 1, instr(course_code, ' ') - 1) FROM CourseCode ORDER BY 1""";
     public static final String LOCATIONS = "SELECT location_id, name FROM Location ORDER BY name";
+    public static final String BUILDINGS = "SELECT name FROM Location ORDER BY name";
+    public static final String RESOURCE_CATEGORIES = "SELECT DISTINCT category FROM Resource WHERE category IS NOT NULL AND category != '' ORDER BY category";
+    public static final String HOUSING_TYPES = "SELECT DISTINCT housing_type FROM ResidenceHall ORDER BY housing_type";
 
     // Dining maintenance form (last_verified comes from the DatePicker)
     public static final String INSERT_DINING =

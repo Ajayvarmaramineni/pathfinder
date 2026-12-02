@@ -20,6 +20,12 @@ public class MainActivity extends Activity {
         if (id == R.id.programs_btn) startActivity(new Intent(this, ProgramsActivity.class));
         else if (id == R.id.courses_btn) startActivity(new Intent(this, CoursesActivity.class));
         else if (id == R.id.faculty_btn) startActivity(new Intent(this, FacultyActivity.class));
+        else if (id == R.id.offices_btn) startActivity(new Intent(this, OfficesActivity.class));
+        else if (id == R.id.buildings_btn) startActivity(new Intent(this, BuildingsActivity.class));
+        else if (id == R.id.housing_dining_btn) startActivity(new Intent(this, HousingDiningActivity.class));
+        else if (id == R.id.project_centers_btn) startActivity(new Intent(this, ProjectCentersActivity.class));
+        else if (id == R.id.research_centers_btn) startActivity(new Intent(this, ResearchCentersActivity.class));
+        else if (id == R.id.search_btn) startActivity(new Intent(this, SearchActivity.class));
         else if (id == R.id.reports_btn) startActivity(new Intent(this, ReportsActivity.class));
         else Toast.makeText(this, R.string.coming_soon, Toast.LENGTH_SHORT).show();
     }

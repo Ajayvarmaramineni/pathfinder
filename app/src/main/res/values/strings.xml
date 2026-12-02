@@ -18,6 +18,55 @@
     <string name="course_code_hint">Course code, e.g. MIS 571</string>
     <string name="row_count">Rows: %d</string>
 
+    <!-- Offices & Resources screen strings -->
+    <string name="offices_resources_title">Offices &amp; Resources</string>
+    <string name="btn_main_menu">Main Menu</string>
+    <string name="select_resource_category">Select Resource Category:</string>
+    <string name="btn_q6_text">Search Category (Q6)</string>
+    <string name="btn_q7_text">All Depts &amp; Offices (Q7)</string>
+
+    <!-- Campus Buildings screen strings -->
+    <string name="campus_buildings_title">Campus Buildings</string>
+    <string name="select_building">Select Building:</string>
+    <string name="btn_whats_inside_text">What\'s Inside? (Q18)</string>
+    <string name="building_address_label">Address: %s</string>
+    <string name="no_address_available">Address: Not specified</string>
+
+    <!-- Housing & Dining screen strings -->
+    <string name="housing_dining_title">Housing &amp; Dining</string>
+    <string name="housing_type_label">Residence Halls by Type (Q16):</string>
+    <string name="btn_q16_text">Show Halls</string>
+    <string name="dining_section_title">Dining Locations (Q17, Q19):</string>
+    <string name="btn_q17_text">All Dining Spots (Q17)</string>
+    <string name="btn_add_dining_text">+ Add Dining Spot</string>
+    <string name="pick_q19_date">Select Date</string>
+    <string name="btn_q19_text">Show Unverified (Q19)</string>
+    <string name="btn_edit_dining_text">Edit Spot</string>
+    <string name="date_filter_label">Unverified Before: %s</string>
+
+    <!-- Dining Form screen strings -->
+    <string name="dining_form_title_add">Add Dining Location</string>
+    <string name="dining_form_title_edit">Edit Dining Location</string>
+    <string name="dining_name_label">Dining Spot Name:</string>
+    <string name="dining_name_hint">e.g., Bagels and Bowls</string>
+    <string name="building_label">Building Location:</string>
+    <string name="description_label">Description:</string>
+    <string name="description_hint">What this dining spot offers...</string>
+    <string name="website_url_label">Website URL (optional):</string>
+    <string name="website_url_hint">e.g., https://www.wpi.edu/...</string>
+    <string name="last_verified_label">Last Verified Date:</string>
+    <string name="pick_date">Select Date</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="error_name_required">Dining spot name is required</string>
+    <string name="error_building_required">Building selection is required</string>
+    <string name="dining_added_success">Dining spot added successfully</string>
+    <string name="dining_updated_success">Dining spot updated successfully</string>
+    <string name="dining_deleted_success">Dining spot deleted</string>
+    <string name="confirm_delete_title">Delete Dining Location</string>
+    <string name="confirm_delete_message">Are you sure you want to delete this dining location?</string>
+
     <!-- Same order as QUERIES in ReportsActivity -->
     <string-array name="reports">
         <item>Programs per school by degree type</item>
