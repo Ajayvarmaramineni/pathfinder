@@ -33,6 +33,27 @@
         <activity
             android:name=".DiningFormActivity"
             android:label="@string/dining_section_title" />
+
+        <activity
+            android:name=".ProjectCentersActivity"
+            android:label="@string/project_centers" />
+
+        <activity
+            android:name=".CenterDirectorsActivity"
+            android:label="@string/center_details" />
+
+        <activity
+            android:name=".ResearchCentersActivity"
+            android:label="@string/research_centers" />
+
+        <activity
+            android:name=".SearchActivity"
+            android:label="@string/search"
+            android:windowSoftInputMode="stateVisible" />
+
+        <activity
+            android:name=".ChartActivity"
+            android:label="@string/charts" />
     </application>
 
 </manifest>
