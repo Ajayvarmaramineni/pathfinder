@@ -18,3 +18,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 }
+
+dependencies {
+    implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
+}
