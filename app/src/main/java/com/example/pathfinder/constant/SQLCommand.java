@@ -29,6 +29,8 @@ public abstract class SQLCommand {
             SELECT f.name, f.title, f.email, f.office, fd.is_primary
             FROM Department d JOIN FacultyDepartment fd ON fd.department_id = d.department_id
             JOIN Faculty f ON f.faculty_id = fd.faculty_id WHERE d.name = ? ORDER BY f.name""";
+    // Q4 and Q8 Spinner: departments
+    public static final String DEPARTMENTS = "SELECT name FROM Department ORDER BY name";
 
     // Q5 course detail, prerequisites and other codes (?1 = any code of the course)
     public static final String Q5 = """
@@ -152,10 +154,13 @@ public abstract class SQLCommand {
             UNION SELECT substr(course_code, 1, instr(course_code, ' ') - 1) FROM CourseCode ORDER BY 1""";
     public static final String LOCATIONS = "SELECT location_id, name FROM Location ORDER BY name";
     public static final String BUILDINGS = "SELECT name FROM Location ORDER BY name";
+    public static final String BUILDING_DETAIL = "SELECT address, website_url FROM Location WHERE name = ?";
     public static final String RESOURCE_CATEGORIES = "SELECT DISTINCT category FROM Resource WHERE category IS NOT NULL AND category != '' ORDER BY category";
     public static final String HOUSING_TYPES = "SELECT DISTINCT housing_type FROM ResidenceHall ORDER BY housing_type";
 
     // Dining maintenance form (last_verified comes from the DatePicker)
+    public static final String DINING_SPOTS =
+            "SELECT dining_id, name, location_id, description, website_url, last_verified FROM DiningLocation ORDER BY name";
     public static final String INSERT_DINING =
             "INSERT INTO DiningLocation (name, location_id, description, website_url, last_verified) VALUES (?,?,?,?,?)";
     public static final String UPDATE_DINING =

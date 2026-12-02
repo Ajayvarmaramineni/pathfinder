@@ -1,7 +1,6 @@
 package com.example.pathfinder;
 
 import android.app.Activity;
-import android.content.Intent;
 import android.database.Cursor;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
@@ -33,12 +32,6 @@ public class OfficesActivity extends Activity {
 
         findViewById(R.id.btn_q6_resources).setOnClickListener(v -> executeQ6());
         findViewById(R.id.btn_q7_offices).setOnClickListener(v -> executeQ7());
-        findViewById(R.id.btn_main_menu).setOnClickListener(v -> {
-            Intent intent = new Intent(this, MainActivity.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            startActivity(intent);
-            finish();
-        });
 
         // Default run Q6 for initial selected item if available
         if (categorySpinner.getAdapter() != null && categorySpinner.getAdapter().getCount() > 0) {

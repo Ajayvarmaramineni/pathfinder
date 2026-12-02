@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Intent;
 import android.database.Cursor;
 import android.os.Bundle;
+import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
@@ -51,6 +52,7 @@ public class SearchActivity extends Activity {
 
         String passed = getIntent().getStringExtra(EXTRA_KEYWORD);
         if (passed != null) {
+            getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN); // results first, no keyboard
             keyword.setText(passed);
             search();
         }

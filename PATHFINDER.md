@@ -383,7 +383,7 @@ database, and all five reports return the counts above.
   returns a Cursor, and `execSQL(sql, args...)` runs inserts, updates and deletes. It copies `Pathfinder.db` from assets
   on first launch, and again whenever `DATABASE_VERSION` goes up.
 - `view/TableView`: shows any Cursor as a table with a red header row; long text wraps and wide tables scroll sideways.
-- `MainActivity`: the home menu with all ten buttons. Reports works; the others show "Coming soon".
+- `MainActivity`: the home menu. All ten screens were merged from the team branches on 2026-12-02.
 - `ReportsActivity`: Spinner + Show Result + table for Q3, Q7, Q13, Q17 and Q2 (with a course-code box).
 - Text lives in `res/values/strings.xml` and colors in `colors.xml`; the theme makes every Button WPI red.
 - Left out until a screen needs them: `DBOpenHelper` (the copy doesn't need it), and `Pair` and `ChartGenerator` (charts).
@@ -439,7 +439,7 @@ Android (the chart library is the only one we add):
   File → New → Vector Asset), and Housing & Dining as a wide row.
 - Lists: one shared row layout (bold title, grey subtitle, arrow) made by Person 1 and used by every list screen.
 - Filters (Undergraduate / Graduate, result type, department): a row of red toggle buttons or a Spinner.
-- Search results: a type label and icon on each row, from Q15's `type` column.
+- Search results: a type label on each row, from Q15's `type` column (no per-type icon).
 - Course detail: code, title, credits, level, description, prerequisites and other codes.
 - Campus buildings: Directions opens the phone's maps app with the address; More Info opens `website_url`.
 - Left out: photos (none in the data), an in-app map (no coordinates; needs an API key and internet), topic tags (no

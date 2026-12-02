@@ -7,19 +7,66 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="24dp">
+        android:orientation="vertical">
 
-        <Button android:id="@+id/programs_btn" style="@style/MenuButton" android:text="@string/programs" />
-        <Button android:id="@+id/courses_btn" style="@style/MenuButton" android:text="@string/courses" />
-        <Button android:id="@+id/faculty_btn" style="@style/MenuButton" android:text="@string/faculty" />
-        <Button android:id="@+id/offices_btn" style="@style/MenuButton" android:text="@string/offices" />
-        <Button android:id="@+id/buildings_btn" style="@style/MenuButton" android:text="@string/buildings" />
-        <Button android:id="@+id/housing_dining_btn" style="@style/MenuButton" android:text="@string/housing_dining" />
-        <Button android:id="@+id/project_centers_btn" style="@style/MenuButton" android:text="@string/project_centers" />
-        <Button android:id="@+id/research_centers_btn" style="@style/MenuButton" android:text="@string/research_centers" />
-        <Button android:id="@+id/search_btn" style="@style/MenuButton" android:text="@string/search" />
-        <Button android:id="@+id/reports_btn" style="@style/MenuButton" android:text="@string/reports" />
+        <!-- Red header under the title bar, with a search box that opens Search -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/wpi_red"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tagline"
+                android:textColor="@android:color/white"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/home_search"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/search_box"
+                android:drawableStart="@drawable/ic_search"
+                android:drawablePadding="8dp"
+                android:drawableTint="@color/text_grey"
+                android:hint="@string/search_hint"
+                android:imeOptions="actionSearch"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:padding="12dp" />
+        </LinearLayout>
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="3"
+            android:padding="10dp">
+
+            <Button android:id="@+id/programs_btn" style="@style/Tile" android:drawableTop="@drawable/ic_school" android:text="@string/programs" />
+            <Button android:id="@+id/courses_btn" style="@style/Tile" android:drawableTop="@drawable/ic_menu_book" android:text="@string/courses" />
+            <Button android:id="@+id/faculty_btn" style="@style/Tile" android:drawableTop="@drawable/ic_groups" android:text="@string/faculty" />
+            <Button android:id="@+id/offices_btn" style="@style/Tile" android:drawableTop="@drawable/ic_business" android:text="@string/offices" />
+            <Button android:id="@+id/buildings_btn" style="@style/Tile" android:drawableTop="@drawable/ic_location_on" android:text="@string/buildings" />
+            <Button android:id="@+id/project_centers_btn" style="@style/Tile" android:drawableTop="@drawable/ic_public" android:text="@string/project_centers" />
+            <Button android:id="@+id/research_centers_btn" style="@style/Tile" android:drawableTop="@drawable/ic_science" android:text="@string/research_centers" />
+            <Button android:id="@+id/search_btn" style="@style/Tile" android:drawableTop="@drawable/ic_search" android:text="@string/search" />
+            <Button android:id="@+id/reports_btn" style="@style/Tile" android:drawableTop="@drawable/ic_bar_chart" android:text="@string/reports" />
+
+            <Button
+                android:id="@+id/housing_dining_btn"
+                style="@style/Tile"
+                android:layout_columnSpan="3"
+                android:drawableStart="@drawable/ic_home"
+                android:gravity="start|center_vertical"
+                android:minHeight="56dp"
+                android:paddingHorizontal="16dp"
+                android:text="@string/housing_dining" />
+        </GridLayout>
     </LinearLayout>
 
 </ScrollView>

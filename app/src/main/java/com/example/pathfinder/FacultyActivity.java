@@ -34,7 +34,7 @@ public class FacultyActivity extends Activity {
     }
 
     private void loadDepartments() {
-        Cursor c = DBOperator.getInstance(this).execQuery("SELECT name FROM Department ORDER BY name");
+        Cursor c = DBOperator.getInstance(this).execQuery(SQLCommand.DEPARTMENTS);
         List<String> list = new ArrayList<>();
         while (c.moveToNext()) {
             list.add(c.getString(0));

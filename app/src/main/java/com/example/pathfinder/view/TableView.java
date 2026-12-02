@@ -28,9 +28,10 @@ public class TableView extends TableLayout {
     private void addRow(String[] values, boolean header) {
         TableRow row = new TableRow(getContext());
         if (header) row.setBackgroundColor(getContext().getColor(R.color.wpi_red));
+        else if (getChildCount() % 2 == 0) row.setBackgroundColor(getContext().getColor(R.color.row_alt)); // striped rows
         for (String value : values) {
             TextView cell = new TextView(getContext());
-            cell.setText(value);
+            cell.setText(header ? value.replace('_', ' ') : value); // "course_code" reads as "course code"
             cell.setMaxEms(12); // long text wraps instead of pushing other columns off screen
             cell.setPadding(12, 12, 12, 12);
             if (header) {

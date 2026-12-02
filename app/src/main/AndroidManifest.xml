@@ -2,6 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
+        android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:theme="@style/Theme.Pathfinder">
 
@@ -32,7 +33,7 @@
 
         <activity
             android:name=".DiningFormActivity"
-            android:label="@string/dining_section_title" />
+            android:label="@string/dining_form_title_add" />
 
         <activity
             android:name=".ProjectCentersActivity"

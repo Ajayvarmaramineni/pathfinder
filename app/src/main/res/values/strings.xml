@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">WPI Pathfinder</string>
+    <string name="tagline">Your path at WPI starts here.</string>
 
     <string name="programs">Programs</string>
     <string name="courses">Courses by Subject</string>
@@ -12,35 +13,31 @@
     <string name="research_centers">Research Centers</string>
     <string name="search">Search</string>
     <string name="reports">Reports</string>
-    <string name="coming_soon">Coming soon</string>
 
     <string name="show_result">Show Result</string>
     <string name="course_code_hint">Course code, e.g. MIS 571</string>
     <string name="row_count">Rows: %d</string>
 
     <!-- Offices & Resources screen strings -->
-    <string name="offices_resources_title">Offices &amp; Resources</string>
-    <string name="btn_main_menu">Main Menu</string>
     <string name="select_resource_category">Select Resource Category:</string>
-    <string name="btn_q6_text">Search Category (Q6)</string>
-    <string name="btn_q7_text">All Depts &amp; Offices (Q7)</string>
+    <string name="btn_q6_text">Show Resources</string>
+    <string name="btn_q7_text">All Departments &amp; Offices</string>
 
     <!-- Campus Buildings screen strings -->
-    <string name="campus_buildings_title">Campus Buildings</string>
     <string name="select_building">Select Building:</string>
-    <string name="btn_whats_inside_text">What\'s Inside? (Q18)</string>
+    <string name="btn_whats_inside_text">What\'s Inside?</string>
+    <string name="directions">Directions</string>
     <string name="building_address_label">Address: %s</string>
     <string name="no_address_available">Address: Not specified</string>
 
     <!-- Housing & Dining screen strings -->
-    <string name="housing_dining_title">Housing &amp; Dining</string>
-    <string name="housing_type_label">Residence Halls by Type (Q16):</string>
+    <string name="housing_type_label">Residence halls by type</string>
     <string name="btn_q16_text">Show Halls</string>
-    <string name="dining_section_title">Dining Locations (Q17, Q19):</string>
-    <string name="btn_q17_text">All Dining Spots (Q17)</string>
+    <string name="dining_section_title">Dining spots</string>
+    <string name="btn_q17_text">All Dining Spots</string>
     <string name="btn_add_dining_text">+ Add Dining Spot</string>
     <string name="pick_q19_date">Select Date</string>
-    <string name="btn_q19_text">Show Unverified (Q19)</string>
+    <string name="btn_q19_text">Show Unverified</string>
     <string name="btn_edit_dining_text">Edit Spot</string>
     <string name="date_filter_label">Unverified Before: %s</string>
 
@@ -61,11 +58,23 @@
     <string name="cancel">Cancel</string>
     <string name="error_name_required">Dining spot name is required</string>
     <string name="error_building_required">Building selection is required</string>
+    <string name="error_description_required">Description is required</string>
+    <string name="error_duplicate_dining">This dining spot is already listed in that building</string>
     <string name="dining_added_success">Dining spot added successfully</string>
     <string name="dining_updated_success">Dining spot updated successfully</string>
     <string name="dining_deleted_success">Dining spot deleted</string>
     <string name="confirm_delete_title">Delete Dining Location</string>
     <string name="confirm_delete_message">Are you sure you want to delete this dining location?</string>
+
+    <!-- Programs, Courses and Faculty screens -->
+    <string name="select_department">Select Department:</string>
+    <string name="select_program">Select Program:</string>
+    <string name="select_subject">Select Subject:</string>
+    <string name="show_dept_programs">Show Programs in Department</string>
+    <string name="show_reqs">Show Program Requirements</string>
+    <string name="show_subject_courses">Show Courses by Subject</string>
+    <string name="show_faculty">Show Faculty in Department</string>
+    <string name="view_course">View Course Details</string>
 
     <!-- Same order as QUERIES in ReportsActivity -->
     <string-array name="reports">

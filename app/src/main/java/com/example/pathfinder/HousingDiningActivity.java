@@ -82,12 +82,6 @@ public class HousingDiningActivity extends Activity {
         });
 
         findViewById(R.id.btn_edit_selected_dining).setOnClickListener(v -> editSelectedDining());
-        findViewById(R.id.btn_main_menu).setOnClickListener(v -> {
-            Intent intent = new Intent(this, MainActivity.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            startActivity(intent);
-            finish();
-        });
 
         // Initial default display: Q16
         executeQ16();
@@ -109,8 +103,7 @@ public class HousingDiningActivity extends Activity {
 
     private void populateDiningSpinner() {
         diningSpotList.clear();
-        String sql = "SELECT dining_id, name, location_id, description, website_url, last_verified FROM DiningLocation ORDER BY name";
-        Cursor cursor = DBOperator.getInstance(this).execQuery(sql);
+        Cursor cursor = DBOperator.getInstance(this).execQuery(SQLCommand.DINING_SPOTS);
         while (cursor.moveToNext()) {
             diningSpotList.add(new DiningSpotItem(
                     cursor.getInt(0),

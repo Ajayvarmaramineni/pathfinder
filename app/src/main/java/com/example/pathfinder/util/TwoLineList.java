@@ -5,6 +5,8 @@ import android.database.Cursor;
 import android.widget.ListView;
 import android.widget.SimpleAdapter;
 
+import com.example.pathfinder.R;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -36,7 +38,7 @@ public abstract class TwoLineList {
             titles.add(cursor.getString(titleColumn));
         }
         cursor.close();
-        list.setAdapter(new SimpleAdapter(context, rows, android.R.layout.simple_list_item_2,
+        list.setAdapter(new SimpleAdapter(context, rows, R.layout.list_item,
                 new String[]{"title", "subtitle"}, new int[]{android.R.id.text1, android.R.id.text2}));
         return titles;
     }

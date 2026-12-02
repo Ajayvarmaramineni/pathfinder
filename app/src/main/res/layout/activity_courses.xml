@@ -9,7 +9,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Select Subject Code:"
+        android:text="@string/select_subject"
         android:textStyle="bold" />
 
     <Spinner
@@ -23,7 +23,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="8dp"
-        android:text="Show Courses by Subject" />
+        android:text="@string/show_subject_courses" />
 
     <EditText
         android:id="@+id/course_input"
@@ -38,7 +38,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="8dp"
-        android:text="View Course Details" />
+        android:text="@string/view_course" />
 
     <ScrollView
         android:layout_width="match_parent"

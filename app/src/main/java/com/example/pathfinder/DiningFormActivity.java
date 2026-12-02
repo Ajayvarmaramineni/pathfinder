@@ -4,13 +4,13 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.DatePickerDialog;
 import android.database.Cursor;
+import android.database.sqlite.SQLiteConstraintException;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import com.example.pathfinder.constant.SQLCommand;
@@ -32,7 +32,6 @@ public class DiningFormActivity extends Activity {
     public static final String EXTRA_WEBSITE = "website_url";
     public static final String EXTRA_LAST_VERIFIED = "last_verified";
 
-    private TextView formTitle;
     private EditText editName;
     private Spinner buildingDropdown;
     private EditText editDescription;
@@ -66,7 +65,6 @@ public class DiningFormActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dining_form);
 
-        formTitle = findViewById(R.id.form_title);
         editName = findViewById(R.id.edit_dining_name);
         buildingDropdown = findViewById(R.id.building_dropdown);
         editDescription = findViewById(R.id.edit_dining_description);
@@ -81,7 +79,7 @@ public class DiningFormActivity extends Activity {
         int initialLocationId = -1;
 
         if (diningId != -1) {
-            formTitle.setText(R.string.dining_form_title_edit);
+            setTitle(R.string.dining_form_title_edit);
             btnDelete.setVisibility(View.VISIBLE);
 
             editName.setText(getIntent().getStringExtra(EXTRA_NAME));
@@ -96,7 +94,6 @@ public class DiningFormActivity extends Activity {
                 setDefaultDateToday();
             }
         } else {
-            formTitle.setText(R.string.dining_form_title_add);
             btnDelete.setVisibility(View.GONE);
             setDefaultDateToday();
         }
@@ -185,21 +182,31 @@ public class DiningFormActivity extends Activity {
             return;
         }
 
-        LocationItem location = (LocationItem) buildingDropdown.getSelectedItem();
+        // description is NOT NULL in the table; the website is optional and saved as NULL when empty
         String description = editDescription.getText().toString().trim();
+        if (description.isEmpty()) {
+            Toast.makeText(this, R.string.error_description_required, Toast.LENGTH_SHORT).show();
+            return;
+        }
         String website = editWebsite.getText().toString().trim();
+        if (website.isEmpty()) website = null;
+
+        LocationItem location = (LocationItem) buildingDropdown.getSelectedItem();
         String lastVerified = String.format(Locale.US, "%04d-%02d-%02d", selectedYear, selectedMonth + 1, selectedDay);
 
-        if (diningId == -1) {
-            // INSERT
-            DBOperator.getInstance(this).execSQL(SQLCommand.INSERT_DINING,
-                    name, location.id, description, website, lastVerified);
-            Toast.makeText(this, R.string.dining_added_success, Toast.LENGTH_SHORT).show();
-        } else {
-            // UPDATE
-            DBOperator.getInstance(this).execSQL(SQLCommand.UPDATE_DINING,
-                    name, location.id, description, website, lastVerified, diningId);
-            Toast.makeText(this, R.string.dining_updated_success, Toast.LENGTH_SHORT).show();
+        try {
+            if (diningId == -1) {
+                DBOperator.getInstance(this).execSQL(SQLCommand.INSERT_DINING,
+                        name, location.id, description, website, lastVerified);
+                Toast.makeText(this, R.string.dining_added_success, Toast.LENGTH_SHORT).show();
+            } else {
+                DBOperator.getInstance(this).execSQL(SQLCommand.UPDATE_DINING,
+                        name, location.id, description, website, lastVerified, diningId);
+                Toast.makeText(this, R.string.dining_updated_success, Toast.LENGTH_SHORT).show();
+            }
+        } catch (SQLiteConstraintException e) { // UNIQUE (name, location_id)
+            Toast.makeText(this, R.string.error_duplicate_dining, Toast.LENGTH_SHORT).show();
+            return;
         }
 
         setResult(RESULT_OK);

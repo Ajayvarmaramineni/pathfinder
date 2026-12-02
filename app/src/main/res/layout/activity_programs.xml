@@ -9,7 +9,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Select Department:"
+        android:text="@string/select_department"
         android:textStyle="bold" />
 
     <Spinner
@@ -21,7 +21,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Select Program (or view department programs):"
+        android:text="@string/select_program"
         android:textStyle="bold" />
 
     <Spinner
@@ -35,14 +35,14 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="4dp"
-        android:text="Show Programs in Department" />
+        android:text="@string/show_dept_programs" />
 
     <Button
         android:id="@+id/show_reqs_btn"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="8dp"
-        android:text="Show Program Requirements" />
+        android:text="@string/show_reqs" />
 
     <EditText
         android:id="@+id/course_input"
@@ -57,7 +57,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="8dp"
-        android:text="View Course Details" />
+        android:text="@string/view_course" />
 
     <ScrollView
         android:layout_width="match_parent"

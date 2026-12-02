@@ -11,15 +11,6 @@
         android:orientation="vertical">
 
         <TextView
-            android:id="@+id/form_title"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/dining_form_title_add"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="16dp" />
-
-        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/dining_name_label"
@@ -27,6 +18,7 @@
 
         <EditText
             android:id="@+id/edit_dining_name"
+            android:importantForAutofill="no"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/dining_name_hint"
@@ -53,6 +45,7 @@
 
         <EditText
             android:id="@+id/edit_dining_description"
+            android:importantForAutofill="no"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/description_hint"
@@ -68,6 +61,7 @@
 
         <EditText
             android:id="@+id/edit_dining_website"
+            android:importantForAutofill="no"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/website_url_hint"
@@ -93,12 +87,12 @@
             android:orientation="horizontal">
 
             <Button
-                android:id="@+id/btn_save_dining"
+                android:id="@+id/btn_cancel_dining"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginEnd="4dp"
-                android:text="@string/save" />
+                android:text="@string/cancel" />
 
             <Button
                 android:id="@+id/btn_delete_dining"
@@ -111,12 +105,12 @@
                 android:visibility="gone" />
 
             <Button
-                android:id="@+id/btn_cancel_dining"
+                android:id="@+id/btn_save_dining"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginStart="4dp"
-                android:text="@string/cancel" />
+                android:text="@string/save" />
         </LinearLayout>
 
     </LinearLayout>
