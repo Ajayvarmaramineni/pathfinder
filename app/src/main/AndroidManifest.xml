@@ -19,6 +19,22 @@
             android:label="@string/reports" />
 
         <activity
+            android:name=".OfficesActivity"
+            android:label="@string/offices" />
+
+        <activity
+            android:name=".BuildingsActivity"
+            android:label="@string/buildings" />
+
+        <activity
+            android:name=".HousingDiningActivity"
+            android:label="@string/housing_dining" />
+
+        <activity
+            android:name=".DiningFormActivity"
+            android:label="@string/dining_section_title" />
+
+        <activity
             android:name=".ProjectCentersActivity"
             android:label="@string/project_centers" />
 
