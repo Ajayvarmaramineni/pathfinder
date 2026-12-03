@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The pin grows up from its tip with a small bounce while the compass star spins once and settles pointing north.
+     The star is its own white shape here (not a hole as in pathfinder_logo.xml) so it can turn -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="140dp"
+            android:height="140dp"
+            android:viewportWidth="24"
+            android:viewportHeight="24">
+            <group
+                android:name="pin"
+                android:pivotX="12"
+                android:pivotY="22.2">
+                <path
+                    android:fillColor="@color/wpi_red"
+                    android:pathData="M12,1.8C7.8,1.8 4.4,5.2 4.4,9.4c0,5.7 7.6,12.8 7.6,12.8s7.6,-7.1 7.6,-12.8C19.6,5.2 16.2,1.8 12,1.8z" />
+                <group
+                    android:name="star"
+                    android:pivotX="12"
+                    android:pivotY="9.4">
+                    <path
+                        android:fillColor="@android:color/white"
+                        android:pathData="M12,4.8L13.1,8.3L16.6,9.4L13.1,10.5L12,14L10.9,10.5L7.4,9.4L10.9,8.3z" />
+                </group>
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="pin">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:duration="600"
+                    android:interpolator="@android:interpolator/overshoot"
+                    android:propertyName="scaleX"
+                    android:valueFrom="0"
+                    android:valueTo="1" />
+                <objectAnimator
+                    android:duration="600"
+                    android:interpolator="@android:interpolator/overshoot"
+                    android:propertyName="scaleY"
+                    android:valueFrom="0"
+                    android:valueTo="1" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="star">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="1000"
+                android:interpolator="@android:interpolator/decelerate_cubic"
+                android:propertyName="rotation"
+                android:startOffset="150"
+                android:valueFrom="-360"
+                android:valueTo="0" />
+        </aapt:attr>
+    </target>
+</animated-vector>

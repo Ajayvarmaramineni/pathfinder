@@ -31,8 +31,13 @@ public abstract class SQLCommand {
             JOIN Faculty f ON f.faculty_id = fd.faculty_id WHERE d.name = ? ORDER BY f.name""";
     // Q4 and Q8 Spinner: departments
     public static final String DEPARTMENTS = "SELECT name FROM Department ORDER BY name";
-    // Faculty card (? = faculty name)
-    public static final String FACULTY_DETAIL = "SELECT title, office, email, phone, profile_url FROM Faculty WHERE name = ?";
+    // Faculty card with the member's departments, primary first (? = faculty name)
+    public static final String FACULTY_DETAIL = """
+            SELECT title, office, email, phone, profile_url,
+                   (SELECT group_concat(name, ', ') FROM (SELECT d.name FROM FacultyDepartment fd
+                        JOIN Department d ON d.department_id = fd.department_id
+                        WHERE fd.faculty_id = f.faculty_id ORDER BY fd.is_primary DESC, d.name)) AS departments
+            FROM Faculty f WHERE name = ?""";
 
     // Q5 course detail, prerequisites and other codes (?1 = any code of the course)
     public static final String Q5 = """
@@ -160,6 +165,11 @@ public abstract class SQLCommand {
             SELECT DISTINCT substr(course_code, 1, instr(course_code, ' ') - 1) AS subject FROM Course WHERE instr(course_code, ' ') > 0
             UNION SELECT substr(course_code, 1, instr(course_code, ' ') - 1) FROM CourseCode ORDER BY 1""";
     public static final String LOCATIONS = "SELECT location_id, name FROM Location ORDER BY name";
+    // Home tile counts: programs, courses, faculty, offices, buildings, halls, dining spots, project and research centers
+    public static final String HOME_COUNTS = """
+            SELECT (SELECT COUNT(*) FROM Program), (SELECT COUNT(*) FROM Course), (SELECT COUNT(*) FROM Faculty),
+                   (SELECT COUNT(*) FROM Office), (SELECT COUNT(*) FROM Location), (SELECT COUNT(*) FROM ResidenceHall),
+                   (SELECT COUNT(*) FROM DiningLocation), (SELECT COUNT(*) FROM ProjectCenter), (SELECT COUNT(*) FROM ResearchCenter)""";
     public static final String BUILDINGS = "SELECT name FROM Location ORDER BY name";
     public static final String BUILDING_DETAIL = "SELECT address, description, website_url FROM Location WHERE name = ?";
     public static final String RESOURCE_CATEGORIES = "SELECT DISTINCT category FROM Resource WHERE category IS NOT NULL AND category != '' ORDER BY category";

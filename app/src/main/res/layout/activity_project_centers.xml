@@ -18,10 +18,9 @@
         <RadioButton style="@style/Pill" android:text="@string/by_director" />
     </RadioGroup>
 
-    <Spinner
-        android:id="@+id/value_spinner"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+    <AutoCompleteTextView
+        android:id="@+id/value"
+        style="@style/PickBox"
         android:layout_marginVertical="8dp" />
 
     <ListView

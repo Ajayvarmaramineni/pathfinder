@@ -7,13 +7,18 @@
         android:theme="@style/Theme.Pathfinder">
 
         <activity
-            android:name=".MainActivity"
-            android:exported="true">
+            android:name=".LaunchActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Pathfinder.Launch">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".MainActivity"
+            android:theme="@style/Theme.Pathfinder.Home" />
 
         <activity
             android:name=".ReportsActivity"

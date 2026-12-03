@@ -27,10 +27,9 @@
             style="@style/DetailMeta"
             android:text="@string/building_label" />
 
-        <Spinner
-            android:id="@+id/building_dropdown"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <AutoCompleteTextView
+            android:id="@+id/building"
+            style="@style/PickBox"
             android:layout_marginBottom="12dp" />
 
         <TextView

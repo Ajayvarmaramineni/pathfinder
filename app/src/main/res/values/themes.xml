@@ -6,25 +6,60 @@
         <item name="android:colorPrimaryDark">@color/wpi_red_dark</item>
         <item name="android:colorAccent">@color/wpi_red</item>
         <item name="android:buttonStyle">@android:style/Widget.Material.Button.Colored</item>
-        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/wpi_red</item>
-        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@drawable/splash_logo</item>
     </style>
 
-    <!-- Home tiles; each one calls MainActivity.open() -->
+    <!-- Home: the red header runs up under the status bar, so no title bar -->
+    <style name="Theme.Pathfinder.Home">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+
+    <!-- Launch screen. Android 12+ shows its own splash before it, kept plain white so the two read as one -->
+    <style name="Theme.Pathfinder.Launch" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:statusBarColor">@android:color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@android:color/white</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@android:color/transparent</item>
+    </style>
+
+    <!-- Type-ahead field for long lists (Ui.pick): matching values drop down under it as you type -->
+    <style name="PickBox" parent="android:Widget.Material.AutoCompleteTextView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/field</item>
+        <item name="android:completionThreshold">1</item>
+        <item name="android:drawableStart">@drawable/ic_search</item>
+        <item name="android:drawablePadding">8dp</item>
+        <item name="android:drawableTint">@color/text_grey</item>
+        <item name="android:hint">@string/type_to_search</item>
+        <item name="android:importantForAutofill">no</item>
+        <item name="android:inputType">text</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:selectAllOnFocus">true</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <!-- Home tiles: the icon sits in the soft red circle drawn by tile.xml, the name and count line beside it.
+         Each one calls MainActivity.open() -->
     <style name="Tile">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_columnWeight">1</item>
+        <item name="android:layout_rowWeight">1</item>
         <item name="android:layout_gravity">fill</item>
         <item name="android:layout_margin">6dp</item>
-        <item name="android:minHeight">96dp</item>
-        <item name="android:padding">8dp</item>
+        <item name="android:minHeight">88dp</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:gravity">start|center_vertical</item>
         <item name="android:background">@drawable/tile</item>
-        <item name="android:drawablePadding">6dp</item>
+        <item name="android:drawablePadding">20dp</item>
         <item name="android:drawableTint">@color/wpi_red</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:textColor">?android:attr/textColorPrimary</item>
-        <item name="android:textSize">13sp</item>
+        <item name="android:textSize">15sp</item>
         <item name="android:onClick">open</item>
     </style>
 

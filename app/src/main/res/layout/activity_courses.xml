@@ -10,10 +10,9 @@
         style="@style/DetailMeta"
         android:text="@string/subject" />
 
-    <Spinner
-        android:id="@+id/subject_spinner"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+    <AutoCompleteTextView
+        android:id="@+id/subject"
+        style="@style/PickBox"
         android:layout_marginBottom="8dp" />
 
     <ListView

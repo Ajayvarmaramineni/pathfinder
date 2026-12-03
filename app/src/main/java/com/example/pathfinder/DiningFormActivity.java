@@ -7,14 +7,14 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteConstraintException;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.Spinner;
 import android.widget.Toast;
 
 import com.example.pathfinder.constant.SQLCommand;
 import com.example.pathfinder.util.DBOperator;
+import com.example.pathfinder.util.Ui;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -26,12 +26,11 @@ public class DiningFormActivity extends Activity {
     public static final String EXTRA_DINING_ID = "dining_id";
 
     private EditText editName;
-    private Spinner buildingDropdown;
     private EditText editDescription;
     private EditText editWebsite;
     private Button btnPickDate;
 
-    private int diningId;
+    private int diningId, locationId;
     private LocalDate lastVerified = LocalDate.now();
     private final List<Integer> locationIds = new ArrayList<>();
 
@@ -40,13 +39,12 @@ public class DiningFormActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dining_form);
         editName = findViewById(R.id.edit_dining_name);
-        buildingDropdown = findViewById(R.id.building_dropdown);
         editDescription = findViewById(R.id.edit_dining_description);
         editWebsite = findViewById(R.id.edit_dining_website);
         btnPickDate = findViewById(R.id.btn_pick_date);
         Button btnDelete = findViewById(R.id.btn_delete_dining);
 
-        // Building names in the Spinner, their location_ids at the same positions
+        // Building names in the picker, their location_ids at the same positions
         List<String> names = new ArrayList<>();
         Cursor locations = DBOperator.getInstance(this).execQuery(SQLCommand.LOCATIONS);
         while (locations.moveToNext()) {
@@ -54,9 +52,8 @@ public class DiningFormActivity extends Activity {
             names.add(locations.getString(1));
         }
         locations.close();
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, names);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        buildingDropdown.setAdapter(adapter);
+        AutoCompleteTextView building = findViewById(R.id.building);
+        Ui.pick(building, names, name -> locationId = locationIds.get(names.indexOf(name)));
 
         diningId = getIntent().getIntExtra(EXTRA_DINING_ID, -1);
         if (diningId != -1) {
@@ -65,7 +62,8 @@ public class DiningFormActivity extends Activity {
             Cursor spot = DBOperator.getInstance(this).execQuery(SQLCommand.DINING_SPOT, String.valueOf(diningId));
             spot.moveToFirst();
             editName.setText(spot.getString(0));
-            buildingDropdown.setSelection(locationIds.indexOf(spot.getInt(1)));
+            locationId = spot.getInt(1);
+            building.setText(names.get(locationIds.indexOf(locationId)), false);
             editDescription.setText(spot.getString(2));
             editWebsite.setText(spot.getString(3));
             lastVerified = LocalDate.parse(spot.getString(4)); // stored as yyyy-MM-dd (CHECK in the table)
@@ -96,7 +94,6 @@ public class DiningFormActivity extends Activity {
         }
         String website = editWebsite.getText().toString().trim();
         if (website.isEmpty()) website = null;
-        int locationId = locationIds.get(buildingDropdown.getSelectedItemPosition());
 
         try {
             if (diningId == -1) {

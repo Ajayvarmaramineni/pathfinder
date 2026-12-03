@@ -34,10 +34,10 @@ public class ProjectCentersActivity extends Activity {
 
         results.setOnItemClickListener((parent, view, position, id) -> startActivity(new Intent(this, CenterDirectorsActivity.class)
                 .putExtra(CenterDirectorsActivity.EXTRA_CENTER, centers.get(position)[0])));
-        // Term, region or director fills the Spinner, and each value picked shows its centers (Q9, Q10 or Q12)
+        // Term, region or director fills the picker, and each value picked shows its centers (Q9, Q10 or Q12)
         mode.setOnCheckedChangeListener((group, checkedId) -> {
             int i = group.indexOfChild(group.findViewById(checkedId));
-            Ui.fill(findViewById(R.id.value_spinner), db.execQuery(VALUE_LISTS[i]),
+            Ui.pick(findViewById(R.id.value), Ui.column(db.execQuery(VALUE_LISTS[i])),
                     value -> centers = TwoLineList.show(this, results, db.execQuery(QUERIES[i], value)));
         });
         mode.check(R.id.by_term);

@@ -1,18 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/home"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true">
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Campus photo washed in WPI red, with the logo, tagline and a search box that opens Search -->
+        <!-- Campus photo washed in WPI red, up under the status bar: WPI seal and wordmark, the app name and tagline,
+             and a search box that opens Search -->
         <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="260dp">
+            android:layout_height="280dp">
 
             <ImageView
                 android:layout_width="match_parent"
@@ -26,24 +28,48 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:gravity="bottom"
                 android:orientation="vertical"
                 android:padding="20dp">
 
-                <ImageView
+                <LinearLayout
                     android:layout_width="wrap_content"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
-                    android:contentDescription="@string/wpi"
-                    android:scaleType="fitStart"
-                    android:src="@drawable/wpi_logo" />
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        android:contentDescription="@string/wpi_full"
+                        android:src="@drawable/wpi_seal" />
+
+                    <ImageView
+                        android:layout_width="104dp"
+                        android:layout_height="39dp"
+                        android:layout_marginStart="8dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/wpi_logo" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:drawableStart="@drawable/pathfinder_logo"
+                    android:drawablePadding="8dp"
+                    android:gravity="center_vertical"
+                    android:text="@string/pathfinder"
+                    android:textColor="@android:color/white"
+                    android:textSize="30sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/tagline"
                     android:textColor="@android:color/white"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
+                    android:textSize="15sp" />
 
                 <EditText
                     android:id="@+id/home_search"
@@ -62,31 +88,24 @@
             </LinearLayout>
         </FrameLayout>
 
+        <!-- Two columns of tiles that share out the rest of the screen; MainActivity adds each tile's count line -->
         <GridLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:columnCount="3"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:columnCount="2"
             android:padding="10dp">
 
-            <Button android:id="@+id/programs_btn" style="@style/Tile" android:drawableTop="@drawable/ic_school" android:text="@string/programs" />
-            <Button android:id="@+id/courses_btn" style="@style/Tile" android:drawableTop="@drawable/ic_menu_book" android:text="@string/courses" />
-            <Button android:id="@+id/faculty_btn" style="@style/Tile" android:drawableTop="@drawable/ic_groups" android:text="@string/faculty" />
-            <Button android:id="@+id/offices_btn" style="@style/Tile" android:drawableTop="@drawable/ic_business" android:text="@string/offices" />
-            <Button android:id="@+id/buildings_btn" style="@style/Tile" android:drawableTop="@drawable/ic_location_on" android:text="@string/buildings" />
-            <Button android:id="@+id/project_centers_btn" style="@style/Tile" android:drawableTop="@drawable/ic_public" android:text="@string/project_centers" />
-            <Button android:id="@+id/research_centers_btn" style="@style/Tile" android:drawableTop="@drawable/ic_science" android:text="@string/research_centers" />
-            <Button android:id="@+id/search_btn" style="@style/Tile" android:drawableTop="@drawable/ic_search" android:text="@string/search" />
-            <Button android:id="@+id/reports_btn" style="@style/Tile" android:drawableTop="@drawable/ic_bar_chart" android:text="@string/reports" />
-
-            <Button
-                android:id="@+id/housing_dining_btn"
-                style="@style/Tile"
-                android:layout_columnSpan="3"
-                android:drawableStart="@drawable/ic_home"
-                android:gravity="start|center_vertical"
-                android:minHeight="56dp"
-                android:paddingHorizontal="16dp"
-                android:text="@string/housing_dining" />
+            <Button android:id="@+id/programs_btn" style="@style/Tile" android:drawableStart="@drawable/ic_school" android:text="@string/programs" />
+            <Button android:id="@+id/courses_btn" style="@style/Tile" android:drawableStart="@drawable/ic_menu_book" android:text="@string/courses" />
+            <Button android:id="@+id/faculty_btn" style="@style/Tile" android:drawableStart="@drawable/ic_groups" android:text="@string/faculty" />
+            <Button android:id="@+id/offices_btn" style="@style/Tile" android:drawableStart="@drawable/ic_business" android:text="@string/offices" />
+            <Button android:id="@+id/buildings_btn" style="@style/Tile" android:drawableStart="@drawable/ic_location_on" android:text="@string/buildings" />
+            <Button android:id="@+id/housing_dining_btn" style="@style/Tile" android:drawableStart="@drawable/ic_home" android:text="@string/housing_dining" />
+            <Button android:id="@+id/project_centers_btn" style="@style/Tile" android:drawableStart="@drawable/ic_public" android:text="@string/project_centers" />
+            <Button android:id="@+id/research_centers_btn" style="@style/Tile" android:drawableStart="@drawable/ic_science" android:text="@string/research_centers" />
+            <Button android:id="@+id/search_btn" style="@style/Tile" android:drawableStart="@drawable/ic_search" android:text="@string/search" />
+            <Button android:id="@+id/reports_btn" style="@style/Tile" android:drawableStart="@drawable/ic_bar_chart" android:text="@string/reports" />
         </GridLayout>
     </LinearLayout>
 

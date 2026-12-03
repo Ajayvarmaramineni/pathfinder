@@ -10,10 +10,9 @@
         style="@style/DetailMeta"
         android:text="@string/department" />
 
-    <Spinner
-        android:id="@+id/department_spinner"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+    <AutoCompleteTextView
+        android:id="@+id/department"
+        style="@style/PickBox" />
 
     <RadioGroup
         android:id="@+id/level"

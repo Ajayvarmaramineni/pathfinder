@@ -237,7 +237,7 @@ The data is a snapshot from 2026-10-05, except the Bagels and Bowls update (2026
 ## 5. Locked query list
 
 All 20 queries were tested against `Pathfinder.db` on 2026-11-18; the counts are from the sample input shown.
-`?` marks a value the user picks (Spinner, EditText or DatePicker). Tutorials 4–5 cover the query screen (Spinner + TableView),
+`?` marks a value the user picks (Spinner, searchable picker, EditText or DatePicker). Tutorials 4–5 cover the query screen (Spinner + TableView),
 Tutorial 8 the list screen (ListView + Toast) and Tutorial 7 the charts.
 
 | # | Question | Tables | Shown as | Sample → rows |
@@ -261,10 +261,10 @@ Tutorial 8 the list screen (ListView + Toast) and Tutorial 7 the charts.
 | Q17 | Where can I eat on campus, and in which building? | DiningLocation, Location | list | 9 |
 | Q18 | What is inside a selected building (departments, offices, housing, dining)? | Location, Department, Office, ResidenceHall, DiningLocation | list | Founders Hall → 7 (Police office, the hall, 5 dining spots) |
 | Q19 | Which dining spots have not been verified since a selected date? | DiningLocation, Location | list (DatePicker) | 2026-11-01 → 8 |
-| Q20 | Which courses can be taken under a selected subject, including courses cross-listed into it? | Course, CourseCode | list (subject Spinner) | DS → 34 (17 DS courses + 17 cross-listed into DS, e.g. CS 4343 as DS 4343) |
+| Q20 | Which courses can be taken under a selected subject, including courses cross-listed into it? | Course, CourseCode | list (subject picker) | DS → 34 (17 DS courses + 17 cross-listed into DS, e.g. CS 4343 as DS 4343) |
 
 **Data maintenance** (rubric 2.2; Tutorial 6 pattern with parameterized SQL plus a DatePicker): add, edit and delete
-DiningLocation. The building is picked from a Spinner of Locations, and `last_verified` comes from a DatePicker that
+DiningLocation. The building is picked from a searchable list of Locations, and `last_verified` comes from a DatePicker that
 defaults to today. Dining spots open and close (Bagels and Bowls is a real example), so the form keeps the data current
 without a live feed, and Q19 shows which spots need re-checking.
 
@@ -352,7 +352,7 @@ UNION ALL SELECT 'Dining', dl.name FROM DiningLocation dl JOIN Location l ON l.l
 SELECT d.dining_id, d.name AS dining, l.name AS building, d.last_verified
 FROM DiningLocation d JOIN Location l ON l.location_id = d.location_id
 WHERE d.last_verified < ? ORDER BY d.last_verified, d.name;
--- Q20   (?1 = subject code, e.g. 'DS'; subject Spinner:
+-- Q20   (?1 = subject code, e.g. 'DS'; subject picker:
 --        SELECT DISTINCT substr(course_code, 1, instr(course_code, ' ') - 1) AS subject FROM Course WHERE instr(course_code, ' ') > 0
 --        UNION SELECT substr(course_code, 1, instr(course_code, ' ') - 1) FROM CourseCode ORDER BY 1)
 SELECT c.course_code AS code, c.title, c.catalog_level, NULL AS listing FROM Course c
@@ -361,7 +361,7 @@ UNION ALL
 SELECT cc.course_code, c.title, c.catalog_level, 'Cross-listed with ' || c.course_code
 FROM CourseCode cc JOIN Course c ON c.course_id = cc.course_id WHERE cc.course_code LIKE ?1 || ' %'
 ORDER BY 1;
--- Maintenance   (building Spinner: SELECT location_id, name FROM Location ORDER BY name; last_verified from DatePicker)
+-- Maintenance   (building picker: SELECT location_id, name FROM Location ORDER BY name; last_verified from DatePicker)
 INSERT INTO DiningLocation (name, location_id, description, website_url, last_verified) VALUES (?,?,?,?,?);
 UPDATE DiningLocation SET name=?, location_id=?, description=?, website_url=?, last_verified=? WHERE dining_id=?;
 DELETE FROM DiningLocation WHERE dining_id=?;
@@ -378,13 +378,13 @@ database, and all five reports return the counts above.
 - **Project:** Java, package `com.example.pathfinder`, minSdk 26 (Android 8.0), targetSdk 37, no extra libraries.
   Open this folder in Android Studio.
 - `constant/DBConstant`: the database file name and `DATABASE_VERSION`.
-- `constant/SQLCommand`: every query above as `Q1`–`Q20`, plus the Spinner lists (`SUBJECTS`, `LOCATIONS`) and the
-  dining insert/update/delete.
+- `constant/SQLCommand`: every query above as `Q1`–`Q20`, plus the lists the Spinners and pickers show (`SUBJECTS`, `LOCATIONS`),
+  the home tile counts (`HOME_COUNTS`) and the dining insert/update/delete.
 - `util/DBOperator`: one shared connection. `DBOperator.getInstance(this).execQuery(SQLCommand.Q8, "Computer Science")`
   returns a Cursor, and `execSQL(sql, args...)` runs inserts, updates and deletes. It copies `Pathfinder.db` from assets
   on first launch, and again whenever `DATABASE_VERSION` goes up.
 - `view/TableView`: shows any Cursor as a table with a red header row; long text wraps and wide tables scroll sideways.
-- `MainActivity`: the home menu. All ten screens were merged from the team branches on 2026-12-02.
+- `LaunchActivity`: the opening animation, then home. `MainActivity`: the home menu and its tile counts. All ten screens were merged from the team branches on 2026-12-02.
 - `ReportsActivity`: Spinner + table for Q3, Q7, Q13, Q17 and Q2 (with a course-code box); each pick runs its report.
 - Text lives in `res/values/strings.xml` and colors in `colors.xml`; the theme makes every Button WPI red.
 - Left out until a screen needs them: `DBOpenHelper` (the copy doesn't need it), and `Pair` and `ChartGenerator` (charts).
@@ -402,14 +402,14 @@ database, and all five reports return the counts above.
 
 | Screen | Uses |
 |---|---|
-| Home menu | tiles to every screen below, and a search bar that opens Search |
-| Programs → Program detail → Course detail | Q8 (department Spinner, Undergraduate / Graduate), Q1 on the program, Q5 and Q2 on the course |
-| Courses by subject | Q20 (Spinner of subjects) → Course detail (Q5, Q2) |
-| Faculty by department | Q4 → faculty card (title, office, email, phone, Profile, Email) |
+| Home menu | tiles to every screen below, each with a live count, and a search bar that opens Search |
+| Programs → Program detail → Course detail | Q8 (department picker, Undergraduate / Graduate), Q1 on the program, Q5 and Q2 on the course |
+| Courses by subject | Q20 (subject picker) → Course detail (Q5, Q2) |
+| Faculty by department | Q4 (department picker) → faculty card (title, departments, office, email, phone, Profile, Email) |
 | Offices & Resources | Q6 (category Spinner), Q7 (a tap opens the building) |
 | Campus Buildings → Building detail | photo, Directions, More Info, "What's inside" (Q18) |
 | Housing & Dining | Q16 (hall card → building), Q17, Q19 (DatePicker); **Add / Edit / Delete Dining Location** form with a DatePicker for `last_verified` |
-| Project Centers by term, region or director → Center detail | Q9–Q12; the title bar's chart button opens the Q3 and Q13 bar charts |
+| Project Centers by term, region or director → Center detail | Q9–Q12 (one picker for the term, region or director); the title bar's chart button opens the Q3 and Q13 bar charts |
 | Research Centers | Q14 (a tap opens the center's website) |
 | Search | Q15 (keyword EditText, result-type filter; a tap opens the item) |
 | Reports | Spinner of queries + TableView (Q2, Q3, Q7, Q13, Q17) |
@@ -430,25 +430,35 @@ Tutorial 7/8 `ChartGenerator` code, but that jar exists only in the course zip a
 | 3 | Offices & Resources, Campus Buildings, Housing & Dining, dining add/edit/delete form | Q6, Q7, Q16–Q19, dining SQL | `offices_btn`, `buildings_btn`, `housing_dining_btn` |
 | 4 | Project Centers → Directors, Research Centers, Search, bar charts for Q3 and Q13 | Q9–Q15, Q3, Q13 | `project_centers_btn`, `research_centers_btn`, `search_btn` |
 
-A list query that a Spinner needs (departments, programs, regions, terms...) goes in `SQLCommand` right under the
+A list query that a Spinner or picker needs (departments, programs, regions, terms...) goes in `SQLCommand` right under the
 query that uses it, so two people's additions never land on the same lines.
 
-**UI design (locked 2026-11-19; photos, logo and detail screens added 2026-12-02).** The Milestone mockups, limited to
+**UI design (locked 2026-11-19; photos, logos, detail screens, launch animation and pickers added 2026-12-02; logo, home grid and type-ahead fields redone 2026-12-03).** The Milestone mockups, limited to
 what the data supports and to plain Android (the chart library is the only one we add):
-- Splash: WPI red with the white WPI wordmark, set in the theme. Android 12+ shows the logo when the app is opened
-  from its icon.
-- Home: a campus photo washed in WPI red behind the logo, a tagline and a search bar that opens Search; a 3-column grid
-  of icon tiles, and Housing & Dining as a wide row.
+- Logo (`pathfinder_logo.xml`): a map pin with a compass star cut out of it, for location and direction.
+- Launch (`LaunchActivity`, about 3 s, only when the app starts fresh): on white, the red pin grows up from its tip
+  while the star spins once and settles pointing north (`launch_logo.xml`), and the name fades in; then WPI red spreads
+  out from the star with the WPI seal and wordmark; then home fades in. Android 12+'s own splash before it is plain
+  white with no icon, so the two read as one. The app icon is the logo in white on WPI red.
+- Home, with no title bar: a campus photo washed in WPI red, up under the status bar, with the WPI seal and wordmark,
+  the Pathfinder logo and name, a tagline and a search bar that opens Search; below it two columns of ten tiles that
+  share out the rest of the screen. Each tile has its icon in a soft red circle, the name, and a grey count line from
+  `HOME_COUNTS` (315 programs, 1,761 courses, 1,038 faculty, 78 offices, 72 buildings, 28 halls and 9 dining, 73 and
+  12 centers); Search and Reports get a short description instead.
 - Lists: one shared row (`list_item.xml`, filled by `util/TwoLineList`): a round icon or initials, bold title, grey
   subtitle, and an arrow only when a tap opens something.
 - Filters (Undergraduate / Graduate, result type, project-center mode, Housing / Dining / Unverified): a row of red
-  pills (`Pill` style). Long lists of values stay in a Spinner.
+  pills (`Pill` style). Short lists of values stay in a Spinner. Long ones (departments, subjects, project-center
+  values, the dining form's building) use a type-ahead field (`Ui.pick`, `PickBox` style, an AutoCompleteTextView):
+  typing drops down the values that start with the text or have a word that does, and tapping one picks it; tapping
+  the field lists them all. Text left without a pick goes back to the value shown before.
 - Detail screens are a header above a ListView. Program: degree, level, description, More Info, requirements (Q1).
   Course: code, credits, level, description, prerequisites, other codes, the programs that require it (Q2). Building:
   photo, address, Directions (maps app), More Info (`website_url`), what is inside (Q18). Project Center: details and
   directors (Q11).
 - Faculty and directors: a round badge with the person's initials, not a photo or a drawn face of a real person. A tap
-  opens a card with title, office, email and phone, plus Profile and Email.
+  opens a card with title, departments (from FacultyDepartment, primary first; left out for the 219 with none), office,
+  email and phone, plus Profile and Email.
 - Search results: a type icon on each row, from Q15's `type` column.
 - Photos: 14 of the 72 buildings have one, in `app/src/main/assets/buildings/<name>.jpg`, all from Wikimedia Commons; the
   other 58 show no photo area. Each building screen credits its photo from `assets/buildings/credits.txt`, and the report
@@ -470,7 +480,8 @@ what the data supports and to plain Android (the chart library is the only one w
 | Earle Bridge | Nicholas LeCompte | CC BY-SA 3.0 | File:Wpi_earlebridge.jpg |
 | Rubin Campus Center | Nicholas LeCompte | CC BY-SA 3.0 | File:Wpi_campuscenter.jpg |
 | Alden Memorial | Runningonbrains | Public domain | File:WPI_Alden_Memorial.JPG |
-| WPI wordmark (home, splash) | Worcester Polytechnic Institute | Public domain on Commons (still a WPI trademark) | File:WPI_wordmark.svg |
+| WPI wordmark (home, launch) | Worcester Polytechnic Institute | Public domain on Commons (still a WPI trademark) | File:WPI_wordmark.svg |
+| WPI seal (home, launch) | Worcester Polytechnic Institute | WPI's official logo, supplied by the team (WPI trademark) | not from Commons |
 
 - Left out: an in-app map (no coordinates; needs an API key and internet), topic tags (no data), the chatbot, clubs,
   scholarships, the bottom navigation bar and Material chips.

@@ -5,9 +5,12 @@ import android.content.Context;
 import android.content.Intent;
 import android.database.Cursor;
 import android.net.Uri;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -27,8 +30,7 @@ public abstract class Ui {
     // the user picks (the first value counts as picked when the screen opens)
     public static void fill(Spinner spinner, Cursor cursor, Consumer<String> onPick, String... first) {
         List<String> values = new ArrayList<>(Arrays.asList(first));
-        while (cursor.moveToNext()) values.add(cursor.getString(0));
-        cursor.close();
+        values.addAll(column(cursor));
         ArrayAdapter<String> adapter = new ArrayAdapter<>(spinner.getContext(), android.R.layout.simple_spinner_item, values);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinner.setAdapter(adapter);
@@ -42,6 +44,46 @@ public abstract class Ui {
             public void onNothingSelected(AdapterView<?> parent) {
             }
         });
+    }
+
+    // For long lists: a type-ahead field. Typing drops down the values that start with the text or have a word that does,
+    // and tapping one picks it; tapping the field while it shows a picked value lists them all. Text left without a pick
+    // goes back to the value shown before. The first value counts as picked when the screen opens
+    public static void pick(AutoCompleteTextView box, List<String> values, Consumer<String> onPick) {
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(box.getContext(), android.R.layout.simple_list_item_1, values);
+        box.setAdapter(adapter);
+        box.setOnTouchListener((v, event) -> {
+            if (event.getAction() == MotionEvent.ACTION_UP) {
+                String text = box.getText().toString(); // a picked value lists them all, typed text just its matches
+                adapter.getFilter().filter(values.contains(text) ? null : text, count -> {
+                    if (count > 0) box.showDropDown();
+                });
+            }
+            return false;
+        });
+        box.setOnFocusChangeListener((v, focused) -> {
+            if (focused) box.setTag(box.getText().toString());
+            else if (!values.contains(box.getText().toString())) box.setText((String) box.getTag(), false);
+        });
+        box.setOnEditorActionListener((v, action, event) -> {
+            box.clearFocus(); // the keyboard's done key: same as leaving the field
+            return false;
+        });
+        box.setOnItemClickListener((parent, view, position, id) -> {
+            onPick.accept(adapter.getItem(position));
+            box.clearFocus();
+            box.getContext().getSystemService(InputMethodManager.class).hideSoftInputFromWindow(box.getWindowToken(), 0);
+        });
+        box.setText(values.get(0), false);
+        onPick.accept(values.get(0));
+    }
+
+    // The first column of every row
+    public static List<String> column(Cursor cursor) {
+        List<String> values = new ArrayList<>();
+        while (cursor.moveToNext()) values.add(cursor.getString(0));
+        cursor.close();
+        return values;
     }
 
     // Shows the text, or hides the view when there is none

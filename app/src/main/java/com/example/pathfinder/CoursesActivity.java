@@ -26,7 +26,7 @@ public class CoursesActivity extends Activity {
         list.setOnItemClickListener((parent, view, position, id) -> startActivity(new Intent(this, CourseActivity.class)
                 .putExtra(CourseActivity.EXTRA_CODE, courses.get(position)[0])));
         // Q20: the subject's own courses and the ones cross-listed into it
-        Ui.fill(findViewById(R.id.subject_spinner), db.execQuery(SQLCommand.SUBJECTS),
+        Ui.pick(findViewById(R.id.subject), Ui.column(db.execQuery(SQLCommand.SUBJECTS)),
                 subject -> courses = TwoLineList.show(this, list, db.execQuery(SQLCommand.Q20, subject), 1, 0, 2, 3));
     }
 }

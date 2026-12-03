@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">WPI Pathfinder</string>
-    <string name="wpi">WPI</string>
+    <string name="pathfinder">Pathfinder</string>
+    <string name="wpi_full">Worcester Polytechnic Institute</string>
     <string name="tagline">Your path at WPI starts here.</string>
+    <string name="type_to_search">Type to search</string>
 
     <string name="programs">Programs</string>
     <string name="courses">Courses by Subject</string>
@@ -14,6 +16,17 @@
     <string name="research_centers">Research Centers</string>
     <string name="search">Search</string>
     <string name="reports">Reports</string>
+
+    <!-- Home tile count lines -->
+    <string name="n_programs">%,d programs</string>
+    <string name="n_courses">%,d courses</string>
+    <string name="n_faculty">%,d faculty</string>
+    <string name="n_offices">%,d offices</string>
+    <string name="n_buildings">%,d buildings</string>
+    <string name="n_halls_dining">%1$,d halls, %2$,d dining</string>
+    <string name="n_centers">%,d centers</string>
+    <string name="find_anything">Find anything</string>
+    <string name="charts_stats">Charts and stats</string>
 
     <!-- Detail screen titles -->
     <string name="program">Program</string>
