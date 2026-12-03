@@ -6,128 +6,42 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-    <!-- Section 1: Housing Halls by Type (Q16) -->
-    <TextView
+    <RadioGroup
+        android:id="@+id/mode"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/housing_type_label"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="4dp" />
+        android:checkedButton="@+id/housing"
+        android:orientation="horizontal">
 
-    <LinearLayout
+        <RadioButton android:id="@+id/housing" style="@style/Pill" android:text="@string/housing" />
+        <RadioButton android:id="@+id/dining" style="@style/Pill" android:text="@string/dining" />
+        <RadioButton android:id="@+id/unverified" style="@style/Pill" android:text="@string/unverified" />
+    </RadioGroup>
+
+    <!-- Only the one control for the chosen filter shows -->
+    <Spinner
+        android:id="@+id/housing_type_spinner"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginBottom="12dp">
+        android:layout_marginTop="8dp" />
 
-        <Spinner
-            android:id="@+id/housing_type_spinner"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginEnd="8dp" />
+    <Button
+        android:id="@+id/add_btn"
+        style="@style/LinkButton"
+        android:drawableStart="@drawable/ic_add"
+        android:layout_marginTop="8dp"
+        android:text="@string/add_dining" />
 
-        <Button
-            android:id="@+id/btn_q16_halls"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/btn_q16_text" />
-    </LinearLayout>
+    <Button
+        android:id="@+id/date_btn"
+        style="@style/LinkButton"
+        android:drawableStart="@drawable/ic_calendar"
+        android:layout_marginTop="8dp" />
 
-    <View
+    <ListView
+        android:id="@+id/list"
         android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#CCCCCC"
-        android:layout_marginBottom="12dp" />
-
-    <!-- Section 2: Dining Spots (Q17 & Q19 & Add/Edit) -->
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/dining_section_title"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="4dp" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginBottom="8dp">
-
-        <Button
-            android:id="@+id/btn_q17_dining"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginEnd="4dp"
-            android:text="@string/btn_q17_text" />
-
-        <Button
-            android:id="@+id/btn_add_dining"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="4dp"
-            android:text="@string/btn_add_dining_text" />
-    </LinearLayout>
-
-    <!-- Q19: Date filter for unverified dining spots -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginBottom="8dp">
-
-        <Button
-            android:id="@+id/btn_q19_date"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginEnd="4dp"
-            android:text="@string/pick_q19_date" />
-
-        <Button
-            android:id="@+id/btn_q19_unverified"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="4dp"
-            android:text="@string/btn_q19_text" />
-    </LinearLayout>
-
-    <!-- Edit/Delete existing dining spot section -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginBottom="12dp">
-
-        <Spinner
-            android:id="@+id/edit_dining_spinner"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginEnd="8dp" />
-
-        <Button
-            android:id="@+id/btn_edit_selected_dining"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/btn_edit_dining_text" />
-    </LinearLayout>
-
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1">
-
-        <HorizontalScrollView
-            android:id="@+id/housing_dining_results"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:fillViewport="true" />
-    </ScrollView>
+        android:layout_height="match_parent"
+        android:layout_marginTop="8dp" />
 
 </LinearLayout>

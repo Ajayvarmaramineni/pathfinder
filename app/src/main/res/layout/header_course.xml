@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Top of the course screen; the programs that require the course list below it -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/meta"
+        style="@style/DetailMeta"
+        android:layout_marginTop="0dp" />
+
+    <TextView
+        android:id="@+id/name"
+        style="@style/DetailTitle" />
+
+    <TextView
+        android:id="@+id/description"
+        style="@style/Body"
+        android:layout_marginTop="12dp" />
+
+    <TextView
+        android:id="@+id/prerequisites_heading"
+        style="@style/Heading"
+        android:text="@string/prerequisites" />
+
+    <TextView
+        android:id="@+id/prerequisites"
+        style="@style/Body" />
+
+    <TextView
+        android:id="@+id/also_listed_heading"
+        style="@style/Heading"
+        android:text="@string/also_listed_as" />
+
+    <TextView
+        android:id="@+id/also_listed"
+        style="@style/Body" />
+
+    <TextView
+        android:id="@+id/heading"
+        style="@style/Heading"
+        android:text="@string/required_by" />
+
+</LinearLayout>

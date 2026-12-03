@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Top of the project center screen; its directors (Q11) list below it -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/center_name"
+        style="@style/DetailTitle" />
+
+    <TextView
+        android:id="@+id/center_where"
+        style="@style/DetailMeta" />
+
+    <TextView
+        android:id="@+id/center_description"
+        style="@style/Body"
+        android:layout_marginTop="12dp" />
+
+    <Button
+        android:id="@+id/more_info_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/more_info" />
+
+    <TextView
+        android:id="@+id/directors_heading"
+        style="@style/Heading" />
+
+</LinearLayout>

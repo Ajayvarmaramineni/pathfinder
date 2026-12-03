@@ -6,35 +6,48 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-    <LinearLayout
+    <EditText
+        android:id="@+id/keyword"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:drawableStart="@drawable/ic_search"
+        android:drawablePadding="8dp"
+        android:drawableTint="@color/text_grey"
+        android:hint="@string/search_hint"
+        android:imeOptions="actionSearch"
+        android:importantForAutofill="no"
+        android:inputType="text" />
 
-        <EditText
-            android:id="@+id/keyword"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:hint="@string/search_hint"
-            android:imeOptions="actionSearch"
-            android:importantForAutofill="no"
-            android:inputType="text" />
+    <!-- Result type filter; each tag is a Q15 type, % means all -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:scrollbars="none">
 
-        <Button
-            android:id="@+id/search_btn"
+        <RadioGroup
+            android:id="@+id/type"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/search" />
-    </LinearLayout>
+            android:checkedButton="@+id/all"
+            android:orientation="horizontal">
+
+            <RadioButton android:id="@+id/all" style="@style/Pill" android:tag="%" android:text="@string/all" />
+            <RadioButton style="@style/Pill" android:tag="Program" android:text="@string/programs" />
+            <RadioButton style="@style/Pill" android:tag="Course" android:text="@string/courses_short" />
+            <RadioButton style="@style/Pill" android:tag="Faculty" android:text="@string/faculty" />
+            <RadioButton style="@style/Pill" android:tag="Project Center" android:text="@string/project_centers" />
+            <RadioButton style="@style/Pill" android:tag="Research Center" android:text="@string/research_centers" />
+            <RadioButton style="@style/Pill" android:tag="Building" android:text="@string/buildings_short" />
+            <RadioButton style="@style/Pill" android:tag="Dining" android:text="@string/dining" />
+        </RadioGroup>
+    </HorizontalScrollView>
 
     <TextView
         android:id="@+id/summary"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingTop="8dp"
-        android:text="@string/search_intro"
-        android:textColor="@android:color/darker_gray" />
+        style="@style/DetailMeta"
+        android:layout_marginTop="12dp"
+        android:text="@string/search_intro" />
 
     <ListView
         android:id="@+id/results"

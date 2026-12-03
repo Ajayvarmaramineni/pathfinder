@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Top of the building screen; what is inside (Q18) lists below it -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <ImageView
+        android:id="@+id/photo"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:background="@drawable/rounded"
+        android:clipToOutline="true"
+        android:contentDescription="@string/building_photo"
+        android:scaleType="centerCrop"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/credit"
+        style="@style/DetailMeta"
+        android:textSize="11sp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/name"
+        style="@style/DetailTitle"
+        android:layout_marginTop="12dp" />
+
+    <TextView
+        android:id="@+id/address"
+        style="@style/DetailMeta" />
+
+    <TextView
+        android:id="@+id/description"
+        style="@style/Body"
+        android:layout_marginTop="12dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp">
+
+        <Button
+            android:id="@+id/directions_btn"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:layout_weight="1"
+            android:text="@string/directions" />
+
+        <Button
+            android:id="@+id/more_info_btn"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:text="@string/more_info" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/heading"
+        style="@style/Heading"
+        android:text="@string/whats_inside" />
+
+</LinearLayout>

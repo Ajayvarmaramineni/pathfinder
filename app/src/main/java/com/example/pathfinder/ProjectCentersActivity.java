@@ -2,20 +2,19 @@ package com.example.pathfinder;
 
 import android.app.Activity;
 import android.content.Intent;
-import android.database.Cursor;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.os.Bundle;
-import android.view.View;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.widget.ListView;
-import android.widget.Spinner;
-import android.widget.Toast;
+import android.widget.RadioGroup;
 
 import com.example.pathfinder.constant.SQLCommand;
 import com.example.pathfinder.util.DBOperator;
 import com.example.pathfinder.util.TwoLineList;
+import com.example.pathfinder.util.Ui;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class ProjectCentersActivity extends Activity {
@@ -23,55 +22,38 @@ public class ProjectCentersActivity extends Activity {
     private static final String[] VALUE_LISTS = {SQLCommand.TERMS, SQLCommand.REGIONS, SQLCommand.DIRECTORS};
     private static final String[] QUERIES = {SQLCommand.Q9, SQLCommand.Q10, SQLCommand.Q12};
 
-    private Spinner modeSpinner;
-    private Spinner valueSpinner;
-    private ListView results;
-    private List<String> centers = new ArrayList<>();
+    private List<String[]> centers;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_project_centers);
-        modeSpinner = findViewById(R.id.mode_spinner);
-        valueSpinner = findViewById(R.id.value_spinner);
-        results = findViewById(R.id.results);
+        RadioGroup mode = findViewById(R.id.mode);
+        ListView results = findViewById(R.id.results);
+        DBOperator db = DBOperator.getInstance(this);
 
-        modeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                fillValues(VALUE_LISTS[position]);
-            }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> parent) {
-            }
+        results.setOnItemClickListener((parent, view, position, id) -> startActivity(new Intent(this, CenterDirectorsActivity.class)
+                .putExtra(CenterDirectorsActivity.EXTRA_CENTER, centers.get(position)[0])));
+        // Term, region or director fills the Spinner, and each value picked shows its centers (Q9, Q10 or Q12)
+        mode.setOnCheckedChangeListener((group, checkedId) -> {
+            int i = group.indexOfChild(group.findViewById(checkedId));
+            Ui.fill(findViewById(R.id.value_spinner), db.execQuery(VALUE_LISTS[i]),
+                    value -> centers = TwoLineList.show(this, results, db.execQuery(QUERIES[i], value)));
         });
-
-        findViewById(R.id.show_btn).setOnClickListener(v -> showCenters());
-        findViewById(R.id.chart_btn).setOnClickListener(v -> startActivity(new Intent(this, ChartActivity.class)));
-        results.setOnItemClickListener((parent, view, position, id) ->
-                startActivity(new Intent(this, CenterDirectorsActivity.class)
-                        .putExtra(CenterDirectorsActivity.EXTRA_CENTER, centers.get(position))));
+        mode.check(R.id.by_term);
     }
 
-    private void fillValues(String sql) {
-        List<String> values = new ArrayList<>();
-        Cursor cursor = DBOperator.getInstance(this).execQuery(sql);
-        while (cursor.moveToNext()) values.add(cursor.getString(0));
-        cursor.close();
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, values);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        valueSpinner.setAdapter(adapter);
+    // Charts button in the title bar
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        menu.add(R.string.charts).setIcon(R.drawable.ic_bar_chart).setIconTintList(ColorStateList.valueOf(Color.WHITE))
+                .setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM);
+        return true;
     }
 
-    private void showCenters() {
-        Object value = valueSpinner.getSelectedItem();
-        if (value == null) {
-            Toast.makeText(this, R.string.choose_value, Toast.LENGTH_SHORT).show();
-            return;
-        }
-        Cursor cursor = DBOperator.getInstance(this).execQuery(QUERIES[modeSpinner.getSelectedItemPosition()], value.toString());
-        Toast.makeText(this, getString(R.string.row_count, cursor.getCount()), Toast.LENGTH_SHORT).show();
-        centers = TwoLineList.show(this, results, cursor);
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        startActivity(new Intent(this, ChartActivity.class));
+        return true;
     }
 }

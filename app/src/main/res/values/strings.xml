@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">WPI Pathfinder</string>
+    <string name="wpi">WPI</string>
     <string name="tagline">Your path at WPI starts here.</string>
 
     <string name="programs">Programs</string>
@@ -14,50 +15,64 @@
     <string name="search">Search</string>
     <string name="reports">Reports</string>
 
-    <string name="show_result">Show Result</string>
-    <string name="course_code_hint">Course code, e.g. MIS 571</string>
-    <string name="row_count">Rows: %d</string>
+    <!-- Detail screen titles -->
+    <string name="program">Program</string>
+    <string name="course">Course</string>
+    <string name="building">Building</string>
 
-    <!-- Offices & Resources screen strings -->
-    <string name="select_resource_category">Select Resource Category:</string>
-    <string name="btn_q6_text">Show Resources</string>
-    <string name="btn_q7_text">All Departments &amp; Offices</string>
+    <!-- Shared -->
+    <string name="more_info">More Info</string>
+    <string name="no_app">No app on this phone can open that.</string>
+    <string name="department">Department</string>
 
-    <!-- Campus Buildings screen strings -->
-    <string name="select_building">Select Building:</string>
-    <string name="btn_whats_inside_text">What\'s Inside?</string>
+    <!-- Programs, Courses and Faculty -->
+    <string name="undergraduate">Undergraduate</string>
+    <string name="graduate">Graduate</string>
+    <string name="no_programs">This department has no programs at this level.</string>
+    <string name="requirements">Requirements</string>
+    <string name="no_requirements">No requirements are listed for this program.</string>
+    <string name="subject">Subject</string>
+    <string name="prerequisites">Prerequisites</string>
+    <string name="also_listed_as">Also listed as</string>
+    <string name="required_by">Programs that require it</string>
+    <string name="required_by_none">No program lists this course in its requirements.</string>
+    <string name="email">Email</string>
+    <string name="profile">Profile</string>
+
+    <!-- Offices & Resources -->
+    <string name="resources">Resources</string>
+    <string name="directory">Departments &amp; Offices</string>
+
+    <!-- Campus Buildings -->
+    <string name="building_photo">Photo of the building</string>
+    <string name="photo_credit">Photo: %1$s, %2$s</string>
     <string name="directions">Directions</string>
-    <string name="building_address_label">Address: %s</string>
-    <string name="no_address_available">Address: Not specified</string>
+    <string name="whats_inside">What\'s inside</string>
+    <string name="nothing_inside">Nothing is listed inside this building.</string>
 
-    <!-- Housing & Dining screen strings -->
-    <string name="housing_type_label">Residence halls by type</string>
-    <string name="btn_q16_text">Show Halls</string>
-    <string name="dining_section_title">Dining spots</string>
-    <string name="btn_q17_text">All Dining Spots</string>
-    <string name="btn_add_dining_text">+ Add Dining Spot</string>
-    <string name="pick_q19_date">Select Date</string>
-    <string name="btn_q19_text">Show Unverified</string>
-    <string name="btn_edit_dining_text">Edit Spot</string>
-    <string name="date_filter_label">Unverified Before: %s</string>
+    <!-- Housing & Dining -->
+    <string name="housing">Housing</string>
+    <string name="dining">Dining</string>
+    <string name="unverified">Unverified</string>
+    <string name="add_dining">Add Dining Spot</string>
+    <string name="not_verified_since">Not verified since %s</string>
+    <string name="view_building">View Building</string>
 
     <!-- Dining Form screen strings -->
     <string name="dining_form_title_add">Add Dining Location</string>
     <string name="dining_form_title_edit">Edit Dining Location</string>
-    <string name="dining_name_label">Dining Spot Name:</string>
+    <string name="dining_name_label">Name</string>
     <string name="dining_name_hint">e.g., Bagels and Bowls</string>
-    <string name="building_label">Building Location:</string>
-    <string name="description_label">Description:</string>
+    <string name="building_label">Building</string>
+    <string name="description_label">Description</string>
     <string name="description_hint">What this dining spot offers...</string>
-    <string name="website_url_label">Website URL (optional):</string>
+    <string name="website_url_label">Website (optional)</string>
     <string name="website_url_hint">e.g., https://www.wpi.edu/...</string>
-    <string name="last_verified_label">Last Verified Date:</string>
-    <string name="pick_date">Select Date</string>
+    <string name="last_verified_label">Last verified</string>
     <string name="save">Save</string>
     <string name="delete">Delete</string>
     <string name="cancel">Cancel</string>
     <string name="error_name_required">Dining spot name is required</string>
-    <string name="error_building_required">Building selection is required</string>
     <string name="error_description_required">Description is required</string>
     <string name="error_duplicate_dining">This dining spot is already listed in that building</string>
     <string name="dining_added_success">Dining spot added successfully</string>
@@ -66,16 +81,8 @@
     <string name="confirm_delete_title">Delete Dining Location</string>
     <string name="confirm_delete_message">Are you sure you want to delete this dining location?</string>
 
-    <!-- Programs, Courses and Faculty screens -->
-    <string name="select_department">Select Department:</string>
-    <string name="select_program">Select Program:</string>
-    <string name="select_subject">Select Subject:</string>
-    <string name="show_dept_programs">Show Programs in Department</string>
-    <string name="show_reqs">Show Program Requirements</string>
-    <string name="show_subject_courses">Show Courses by Subject</string>
-    <string name="show_faculty">Show Faculty in Department</string>
-    <string name="view_course">View Course Details</string>
-
+    <!-- Reports -->
+    <string name="course_code_hint">Course code, e.g. MIS 571</string>
     <!-- Same order as QUERIES in ReportsActivity -->
     <string-array name="reports">
         <item>Programs per school by degree type</item>

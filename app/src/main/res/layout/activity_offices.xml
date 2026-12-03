@@ -6,52 +6,27 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-    <TextView
+    <RadioGroup
+        android:id="@+id/mode"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/select_resource_category"
-        android:textSize="14sp"
-        android:layout_marginBottom="4dp" />
+        android:checkedButton="@+id/resources"
+        android:orientation="horizontal">
+
+        <RadioButton android:id="@+id/resources" style="@style/Pill" android:text="@string/resources" />
+        <RadioButton style="@style/Pill" android:text="@string/directory" />
+    </RadioGroup>
 
     <Spinner
         android:id="@+id/category_spinner"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp" />
+        android:layout_marginTop="8dp" />
 
-    <LinearLayout
+    <ListView
+        android:id="@+id/list"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginBottom="12dp">
-
-        <Button
-            android:id="@+id/btn_q6_resources"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginEnd="4dp"
-            android:text="@string/btn_q6_text" />
-
-        <Button
-            android:id="@+id/btn_q7_offices"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="4dp"
-            android:text="@string/btn_q7_text" />
-    </LinearLayout>
-
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1">
-
-        <HorizontalScrollView
-            android:id="@+id/offices_results"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:fillViewport="true" />
-    </ScrollView>
+        android:layout_height="match_parent"
+        android:layout_marginTop="8dp" />
 
 </LinearLayout>

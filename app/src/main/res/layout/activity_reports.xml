@@ -17,15 +17,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="@string/course_code_hint"
+        android:imeOptions="actionDone"
         android:importantForAutofill="no"
         android:inputType="textCapCharacters"
         android:visibility="gone" />
-
-    <Button
-        android:id="@+id/show_btn"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/show_result" />
 
     <!-- Results scroll both ways, since some queries return many columns -->
     <ScrollView

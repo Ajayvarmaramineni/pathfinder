@@ -243,20 +243,20 @@ Tutorial 8 the list screen (ListView + Toast) and Tutorial 7 the charts.
 | # | Question | Tables | Shown as | Sample → rows |
 |---|---|---|---|---|
 | Q1 | Which courses satisfy each requirement of a selected program? | Program, RequirementGroup, RequirementCourse, Course | list | MSIT → 30 |
-| Q2 | Which programs include a selected course in their requirements (found by any of its codes)? | Course, CourseCode, RequirementCourse, RequirementGroup, Program | table | MIS 571 → 8 |
+| Q2 | Which programs include a selected course in their requirements (found by any of its codes)? | Course, CourseCode, RequirementCourse, RequirementGroup, Program | table; list on course detail | MIS 571 → 8 |
 | Q3 | How many programs does each school offer, by degree type? | Program, Department | table + chart | 33 |
 | Q4 | Which faculty belong to a selected department? | Department, FacultyDepartment, Faculty | list | The Business School → 54 |
 | Q5 | What are the prerequisites for a course, and what other codes is it listed under? | Course, CourseCode | detail | DS 541 → 2 (CS 541 Deep Learning, also listed as DS 541, published on two graduate catalog pages); 1,001 of 1,761 courses have prerequisite text |
 | Q6 | Which office provides resources in a category, and which building is it in? | Resource, Office, Location | table | The First-Year Experience → 12 (10 with an office) |
 | Q7 | Which building is each department or office in? | Department, Office, Location | table | 99 |
-| Q8 | Which programs does a selected department offer? | Program, Department | list | Computer Science → 14 |
+| Q8 | Which programs does a selected department offer at a selected level? | Program, Department | list | Computer Science, Graduate → 11 (Undergraduate → 3) |
 | Q9 | Which project centers run in a selected term? | ProjectCenter, ProjectCenterTerm | list | D-Term → 24 |
 | Q10 | Which project centers are in a selected region, and are they IQP, MQP or HUA? | ProjectCenter | list | Europe → 26 |
 | Q11 | Who directs a selected project center (email, office)? | ProjectCenter, ProjectCenterDirector, Faculty | table | London, England Project Center - IQP → 1 |
 | Q12 | Which centers does a selected faculty member direct? | Faculty, ProjectCenterDirector, ProjectCenter | table | Nancy Burnham → 5 |
 | Q13 | How many project centers are in each region? | ProjectCenter | chart | 6 regions |
 | Q14 | Which research centers match a category or keyword? | ResearchCenter | list | 7 |
-| Q15 | Keyword search across programs, courses (any code), faculty, centers, buildings and dining | 8 tables (UNION ALL) | list | "smoothie" → Bagels and Bowls |
+| Q15 | Keyword search across programs, courses (any code), faculty, centers, buildings and dining | 8 tables (UNION ALL) | list (type filter) | "smoothie" → Bagels and Bowls |
 | Q16 | Which halls are of a selected housing type, and what do they offer? | ResidenceHall, Location | list | Residence Hall → 7 |
 | Q17 | Where can I eat on campus, and in which building? | DiningLocation, Location | list | 9 |
 | Q18 | What is inside a selected building (departments, offices, housing, dining)? | Location, Department, Office, ResidenceHall, DiningLocation | list | Founders Hall → 7 (Police office, the hall, 5 dining spots) |
@@ -289,7 +289,7 @@ SELECT f.name, f.title, f.email, f.office, fd.is_primary
 FROM Department d JOIN FacultyDepartment fd ON fd.department_id = d.department_id
 JOIN Faculty f ON f.faculty_id = fd.faculty_id WHERE d.name = ? ORDER BY f.name;
 -- Q5   (?1 = any code of the course)
-SELECT c.course_code, c.title, c.catalog_level, c.credits_or_units, c.prerequisite_text,
+SELECT c.course_code, c.title, c.catalog_level, c.credits_or_units, c.description, c.prerequisite_text,
        (SELECT group_concat(cc.course_code, ', ') FROM CourseCode cc WHERE cc.course_id = c.course_id) AS also_listed_as
 FROM Course c
 WHERE c.course_code = ?1 OR c.course_id IN (SELECT course_id FROM CourseCode WHERE course_code = ?1);
@@ -303,9 +303,9 @@ FROM Department d JOIN Location l ON l.location_id = d.location_id
 UNION ALL
 SELECT 'Office', o.name, l.name, l.address FROM Office o JOIN Location l ON l.location_id = o.location_id
 ORDER BY 2;
--- Q8
+-- Q8   (?1 = department, ?2 = 'Undergraduate' or 'Graduate')
 SELECT p.name, p.degree_type, p.catalog_level FROM Program p JOIN Department d ON d.department_id = p.department_id
-WHERE d.name = ? ORDER BY p.catalog_level, p.name;
+WHERE d.name = ?1 AND p.catalog_level = ?2 ORDER BY p.name;
 -- Q9
 SELECT pc.name, pc.location_label, pc.region, pc.project_type
 FROM ProjectCenter pc JOIN ProjectCenterTerm t ON t.project_center_id = pc.project_center_id
@@ -325,16 +325,17 @@ SELECT region, COUNT(*) AS centers FROM ProjectCenter GROUP BY region ORDER BY c
 -- Q14   (?1 = category, ?2 = '%keyword%')
 SELECT name, category, website_url FROM ResearchCenter
 WHERE category = ?1 OR name LIKE ?2 OR description LIKE ?2 ORDER BY name;
--- Q15   (?1 = '%keyword%')
-SELECT 'Program' AS type, name AS result, degree_type AS detail FROM Program WHERE name LIKE ?1
-UNION ALL SELECT 'Course', course_code || ' ' || title, catalog_level FROM Course
+-- Q15   (?1 = '%keyword%'; `opens` is what a tap opens: the detail screen's name or code, or the center's website)
+SELECT 'Program' AS type, name AS result, degree_type AS detail, name AS opens FROM Program WHERE name LIKE ?1
+UNION ALL SELECT 'Course', course_code || ' ' || title, catalog_level, course_code FROM Course
           WHERE title LIKE ?1 OR course_code LIKE ?1 OR course_id IN (SELECT course_id FROM CourseCode WHERE course_code LIKE ?1)
-UNION ALL SELECT 'Faculty', name, title FROM Faculty WHERE name LIKE ?1 OR title LIKE ?1
-UNION ALL SELECT 'Project Center', name, location_label FROM ProjectCenter WHERE name LIKE ?1 OR description LIKE ?1
-UNION ALL SELECT 'Research Center', name, category FROM ResearchCenter WHERE name LIKE ?1 OR description LIKE ?1
-UNION ALL SELECT 'Building', name, address FROM Location WHERE name LIKE ?1
-UNION ALL SELECT 'Dining', d.name, l.name FROM DiningLocation d JOIN Location l ON l.location_id = d.location_id
+UNION ALL SELECT 'Faculty', name, title, name FROM Faculty WHERE name LIKE ?1 OR title LIKE ?1
+UNION ALL SELECT 'Project Center', name, location_label, name FROM ProjectCenter WHERE name LIKE ?1 OR description LIKE ?1
+UNION ALL SELECT 'Research Center', name, category, website_url FROM ResearchCenter WHERE name LIKE ?1 OR description LIKE ?1
+UNION ALL SELECT 'Building', name, address, name FROM Location WHERE name LIKE ?1
+UNION ALL SELECT 'Dining', d.name, l.name, l.name FROM DiningLocation d JOIN Location l ON l.location_id = d.location_id
           WHERE d.name LIKE ?1 OR d.description LIKE ?1;
+-- Q15 with the result-type filter: SELECT * FROM (Q15) WHERE type LIKE ?2   (?2 = a type, or '%' for all)
 -- Q16
 SELECT l.name AS hall, rh.residents, rh.building_type, rh.meal_plan, rh.air_conditioning, l.address
 FROM ResidenceHall rh JOIN Location l ON l.location_id = rh.location_id
@@ -348,13 +349,13 @@ UNION ALL SELECT 'Office', o.name FROM Office o JOIN Location l ON l.location_id
 UNION ALL SELECT 'Housing', rh.housing_type FROM ResidenceHall rh JOIN Location l ON l.location_id = rh.location_id WHERE l.name = ?1
 UNION ALL SELECT 'Dining', dl.name FROM DiningLocation dl JOIN Location l ON l.location_id = dl.location_id WHERE l.name = ?1;
 -- Q19   (date from DatePicker as 'yyyy-MM-dd')
-SELECT d.name AS dining, l.name AS building, d.last_verified
+SELECT d.dining_id, d.name AS dining, l.name AS building, d.last_verified
 FROM DiningLocation d JOIN Location l ON l.location_id = d.location_id
 WHERE d.last_verified < ? ORDER BY d.last_verified, d.name;
 -- Q20   (?1 = subject code, e.g. 'DS'; subject Spinner:
 --        SELECT DISTINCT substr(course_code, 1, instr(course_code, ' ') - 1) AS subject FROM Course WHERE instr(course_code, ' ') > 0
 --        UNION SELECT substr(course_code, 1, instr(course_code, ' ') - 1) FROM CourseCode ORDER BY 1)
-SELECT c.course_code AS code, c.title, c.catalog_level, 'Primary' AS listing FROM Course c
+SELECT c.course_code AS code, c.title, c.catalog_level, NULL AS listing FROM Course c
 WHERE c.course_code LIKE ?1 || ' %'
 UNION ALL
 SELECT cc.course_code, c.title, c.catalog_level, 'Cross-listed with ' || c.course_code
@@ -384,7 +385,7 @@ database, and all five reports return the counts above.
   on first launch, and again whenever `DATABASE_VERSION` goes up.
 - `view/TableView`: shows any Cursor as a table with a red header row; long text wraps and wide tables scroll sideways.
 - `MainActivity`: the home menu. All ten screens were merged from the team branches on 2026-12-02.
-- `ReportsActivity`: Spinner + Show Result + table for Q3, Q7, Q13, Q17 and Q2 (with a course-code box).
+- `ReportsActivity`: Spinner + table for Q3, Q7, Q13, Q17 and Q2 (with a course-code box); each pick runs its report.
 - Text lives in `res/values/strings.xml` and colors in `colors.xml`; the theme makes every Button WPI red.
 - Left out until a screen needs them: `DBOpenHelper` (the copy doesn't need it), and `Pair` and `ChartGenerator` (charts).
 
@@ -401,17 +402,17 @@ database, and all five reports return the counts above.
 
 | Screen | Uses |
 |---|---|
-| Home menu | buttons to every screen below |
-| Programs → Requirements → Course detail | Q1, Q5, Q8 (ListView, item click); course detail shows cross-listed codes |
-| Courses by subject | Q20 (Spinner of subjects) → Course detail (Q5) |
-| Faculty by department | Q4 |
-| Offices & Resources | Q6, Q7 |
-| Campus Buildings → "What's inside" | Q18 |
-| Housing & Dining | Q16, Q17, Q19 (DatePicker); **Add / Edit / Delete Dining Location** form with a DatePicker for `last_verified` |
-| Project Centers by term or region → Directors | Q9–Q12 |
-| Research Centers | Q14 |
-| Search | Q15 (keyword EditText) |
-| Reports | Spinner of queries + TableView (Q2, Q3, Q7, Q13, Q17); charts for Q3 and Q13 |
+| Home menu | tiles to every screen below, and a search bar that opens Search |
+| Programs → Program detail → Course detail | Q8 (department Spinner, Undergraduate / Graduate), Q1 on the program, Q5 and Q2 on the course |
+| Courses by subject | Q20 (Spinner of subjects) → Course detail (Q5, Q2) |
+| Faculty by department | Q4 → faculty card (title, office, email, phone, Profile, Email) |
+| Offices & Resources | Q6 (category Spinner), Q7 (a tap opens the building) |
+| Campus Buildings → Building detail | photo, Directions, More Info, "What's inside" (Q18) |
+| Housing & Dining | Q16 (hall card → building), Q17, Q19 (DatePicker); **Add / Edit / Delete Dining Location** form with a DatePicker for `last_verified` |
+| Project Centers by term, region or director → Center detail | Q9–Q12; the title bar's chart button opens the Q3 and Q13 bar charts |
+| Research Centers | Q14 (a tap opens the center's website) |
+| Search | Q15 (keyword EditText, result-type filter; a tap opens the item) |
+| Reports | Spinner of queries + TableView (Q2, Q3, Q7, Q13, Q17) |
 
 **Rubric 2.3 extras:** DatePicker input (maintenance form and Q19), bar charts, ListView drill-down, keyword search
 across 8 tables, building "what's inside" view.
@@ -432,18 +433,47 @@ Tutorial 7/8 `ChartGenerator` code, but that jar exists only in the course zip a
 A list query that a Spinner needs (departments, programs, regions, terms...) goes in `SQLCommand` right under the
 query that uses it, so two people's additions never land on the same lines.
 
-**UI design (locked 2026-11-19, done last).** The Milestone mockups, limited to what the data supports and to plain
-Android (the chart library is the only one we add):
-- Splash: WPI red with the logo, set in the theme (needs the logo image file).
-- Home: red header with the app name, a search bar that opens Search, a 3-column grid of icon tiles (icons from
-  File → New → Vector Asset), and Housing & Dining as a wide row.
-- Lists: one shared row layout (bold title, grey subtitle, arrow) made by Person 1 and used by every list screen.
-- Filters (Undergraduate / Graduate, result type, department): a row of red toggle buttons or a Spinner.
-- Search results: a type label on each row, from Q15's `type` column (no per-type icon).
-- Course detail: code, title, credits, level, description, prerequisites and other codes.
-- Campus buildings: Directions opens the phone's maps app with the address; More Info opens `website_url`.
-- Left out: photos (none in the data), an in-app map (no coordinates; needs an API key and internet), topic tags (no
-  data), the chatbot, clubs, scholarships, the bottom navigation bar and Material chips.
+**UI design (locked 2026-11-19; photos, logo and detail screens added 2026-12-02).** The Milestone mockups, limited to
+what the data supports and to plain Android (the chart library is the only one we add):
+- Splash: WPI red with the white WPI wordmark, set in the theme. Android 12+ shows the logo when the app is opened
+  from its icon.
+- Home: a campus photo washed in WPI red behind the logo, a tagline and a search bar that opens Search; a 3-column grid
+  of icon tiles, and Housing & Dining as a wide row.
+- Lists: one shared row (`list_item.xml`, filled by `util/TwoLineList`): a round icon or initials, bold title, grey
+  subtitle, and an arrow only when a tap opens something.
+- Filters (Undergraduate / Graduate, result type, project-center mode, Housing / Dining / Unverified): a row of red
+  pills (`Pill` style). Long lists of values stay in a Spinner.
+- Detail screens are a header above a ListView. Program: degree, level, description, More Info, requirements (Q1).
+  Course: code, credits, level, description, prerequisites, other codes, the programs that require it (Q2). Building:
+  photo, address, Directions (maps app), More Info (`website_url`), what is inside (Q18). Project Center: details and
+  directors (Q11).
+- Faculty and directors: a round badge with the person's initials, not a photo or a drawn face of a real person. A tap
+  opens a card with title, office, email and phone, plus Profile and Email.
+- Search results: a type icon on each row, from Q15's `type` column.
+- Photos: 14 of the 72 buildings have one, in `app/src/main/assets/buildings/<name>.jpg`, all from Wikimedia Commons; the
+  other 58 show no photo area. Each building screen credits its photo from `assets/buildings/credits.txt`, and the report
+  credits them too:
+
+| Image in the app | Author | License | Source (commons.wikimedia.org/wiki/…) |
+|---|---|---|---|
+| Home photo, Washburn Shops | Kenneth C. Zirkel | CC BY-SA 4.0 | File:Boynton_Hall_and_Washburn_Shops,_Worcester_Polytechnic_Institute_(WPI).jpg |
+| Boynton Hall | Kenneth C. Zirkel | CC BY-SA 4.0 | File:Boynton_Hall,_Worcester_Polytechnic_Institute.jpg |
+| Goddard Hall | Kenneth C. Zirkel | CC BY-SA 4.0 | File:Goddard_Hall,_Worcester_Polytechnic_Institute.jpg |
+| Higgins Laboratories | Kenneth C. Zirkel | CC BY-SA 4.0 | File:Higgins_Laboratories,_Worcester_Polytechnic_Institute.jpg |
+| Innovation Studio | Kenneth C. Zirkel | CC BY-SA 4.0 | File:Foisie_Innovation_Studio_at_WPI.jpg |
+| Kaven Hall | Kenneth C. Zirkel | CC BY-SA 4.0 | File:Kaven_Hall,_Worcester_Polytechnic_Institute.jpg |
+| Olin Hall | Kenneth C. Zirkel | CC BY-SA 4.0 | File:Olin_Hall,_Worcester_Polytechnic_Institute_(WPI).jpg |
+| Sanford Riley Hall | Kenneth C. Zirkel | CC BY-SA 4.0 | File:Sanford_Riley_Hall,_Worcester_Polytechnic_Institute.jpg |
+| Sports & Recreation Center Building | Kenneth C. Zirkel | CC BY-SA 4.0 | File:WPI_Sports_and_Recreation_Center.jpg |
+| Unity Hall | Kenneth C. Zirkel | CC BY-SA 4.0 | File:Unity_Hall,_Worcester_Polytechnic_Institute_west_facade.jpg |
+| Alumni Stadium | pcarosa | CC BY-SA 4.0 | File:AlumniStadium(WPI).jpg |
+| Earle Bridge | Nicholas LeCompte | CC BY-SA 3.0 | File:Wpi_earlebridge.jpg |
+| Rubin Campus Center | Nicholas LeCompte | CC BY-SA 3.0 | File:Wpi_campuscenter.jpg |
+| Alden Memorial | Runningonbrains | Public domain | File:WPI_Alden_Memorial.JPG |
+| WPI wordmark (home, splash) | Worcester Polytechnic Institute | Public domain on Commons (still a WPI trademark) | File:WPI_wordmark.svg |
+
+- Left out: an in-app map (no coordinates; needs an API key and internet), topic tags (no data), the chatbot, clubs,
+  scholarships, the bottom navigation bar and Material chips.
 - Report screenshots are taken after the UI pass.
 
 **Schedule:** every screen works and is merged by Nov 28; UI pass Nov 29–Dec 1; testing, screenshots, report and slides

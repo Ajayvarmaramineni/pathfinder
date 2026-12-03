@@ -7,6 +7,7 @@
         <item name="android:colorAccent">@color/wpi_red</item>
         <item name="android:buttonStyle">@android:style/Widget.Material.Button.Colored</item>
         <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/wpi_red</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@drawable/splash_logo</item>
     </style>
 
     <!-- Home tiles; each one calls MainActivity.open() -->
@@ -25,6 +26,62 @@
         <item name="android:textColor">?android:attr/textColorPrimary</item>
         <item name="android:textSize">13sp</item>
         <item name="android:onClick">open</item>
+    </style>
+
+    <!-- Filter buttons in a RadioGroup (Undergraduate / Graduate, result type, ...) -->
+    <style name="Pill">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:background">@drawable/pill</item>
+        <item name="android:button">@null</item>
+        <item name="android:paddingHorizontal">16dp</item>
+        <item name="android:paddingVertical">8dp</item>
+        <item name="android:textColor">@color/pill_text</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- Red text button with an icon: Add dining spot, the date filters -->
+    <style name="LinkButton" parent="android:Widget.Material.Button.Borderless.Colored">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:drawablePadding">8dp</item>
+        <item name="android:drawableTint">@color/wpi_red</item>
+    </style>
+
+    <!-- Text on detail screens: name, grey facts line, red section heading -->
+    <style name="DetailTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="DetailMeta">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:textColor">@color/text_grey</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Body">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="Heading">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingTop">20dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:textColor">@color/wpi_red</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
     </style>
 
 </resources>

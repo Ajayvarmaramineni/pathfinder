@@ -1,25 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="choose_value">Please choose a value!</string>
-
-    <string-array name="center_modes">
-        <item>By term</item>
-        <item>By region</item>
-        <item>By director</item>
-    </string-array>
-    <string name="show_centers">Show Centers</string>
+    <string name="by_term">By term</string>
+    <string name="by_region">By region</string>
+    <string name="by_director">By director</string>
     <string name="charts">Charts</string>
-    <string name="tap_center_hint">Tap a center to see who directs it.</string>
     <string name="center_details">Project Center</string>
-    <string name="more_info">More Info</string>
     <string name="directors_heading">Directors (%d)</string>
     <string name="no_directors">No director is published for this center.</string>
 
     <string name="any_category">Any category</string>
     <string name="research_keyword_hint">Keyword, e.g. water (optional)</string>
-    <string name="tap_research_hint">Tap a center to open its web page.</string>
     <string name="no_website">No web page is listed for this center.</string>
 
+    <string name="all">All</string>
+    <string name="courses_short">Courses</string>
+    <string name="buildings_short">Buildings</string>
     <string name="search_hint">Program, course, faculty, building...</string>
     <string name="search_intro">Searches programs, courses, faculty, project and research centers, buildings and dining.</string>
     <string name="keyword_too_short">Please enter at least %d characters!</string>

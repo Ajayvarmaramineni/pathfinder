@@ -7,68 +7,43 @@
     android:orientation="vertical">
 
     <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/select_department"
-        android:textStyle="bold" />
+        style="@style/DetailMeta"
+        android:text="@string/department" />
 
     <Spinner
         android:id="@+id/department_spinner"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp" />
+        android:layout_height="wrap_content" />
 
-    <TextView
+    <RadioGroup
+        android:id="@+id/level"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/select_program"
-        android:textStyle="bold" />
+        android:layout_marginVertical="12dp"
+        android:checkedButton="@+id/undergraduate"
+        android:orientation="horizontal">
 
-    <Spinner
-        android:id="@+id/program_spinner"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp" />
+        <RadioButton
+            android:id="@+id/undergraduate"
+            style="@style/Pill"
+            android:tag="Undergraduate"
+            android:text="@string/undergraduate" />
 
-    <Button
-        android:id="@+id/show_dept_programs_btn"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="4dp"
-        android:text="@string/show_dept_programs" />
+        <RadioButton
+            style="@style/Pill"
+            android:tag="Graduate"
+            android:text="@string/graduate" />
+    </RadioGroup>
 
-    <Button
-        android:id="@+id/show_reqs_btn"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
-        android:text="@string/show_reqs" />
-
-    <EditText
-        android:id="@+id/course_input"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:autofillHints="courseCode"
-        android:hint="@string/course_code_hint"
-        android:inputType="textCapCharacters" />
-
-    <Button
-        android:id="@+id/course_detail_btn"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
-        android:text="@string/view_course" />
-
-    <ScrollView
+    <ListView
+        android:id="@+id/list"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_weight="1" />
 
-        <HorizontalScrollView
-            android:id="@+id/results"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:fillViewport="true" />
-    </ScrollView>
+    <TextView
+        android:id="@android:id/empty"
+        style="@style/DetailMeta"
+        android:text="@string/no_programs" />
 
 </LinearLayout>

@@ -6,48 +6,27 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-    <Spinner
-        android:id="@+id/mode_spinner"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:entries="@array/center_modes" />
-
-    <Spinner
-        android:id="@+id/value_spinner"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
-
-    <LinearLayout
+    <!-- Same order as VALUE_LISTS and QUERIES in ProjectCentersActivity -->
+    <RadioGroup
+        android:id="@+id/mode"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/show_btn"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/show_centers" />
+        <RadioButton android:id="@+id/by_term" style="@style/Pill" android:text="@string/by_term" />
+        <RadioButton style="@style/Pill" android:text="@string/by_region" />
+        <RadioButton style="@style/Pill" android:text="@string/by_director" />
+    </RadioGroup>
 
-        <Button
-            android:id="@+id/chart_btn"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/charts" />
-    </LinearLayout>
-
-    <TextView
+    <Spinner
+        android:id="@+id/value_spinner"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingTop="8dp"
-        android:text="@string/tap_center_hint"
-        android:textColor="@android:color/darker_gray" />
+        android:layout_marginVertical="8dp" />
 
     <ListView
         android:id="@+id/results"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_height="match_parent" />
 
 </LinearLayout>

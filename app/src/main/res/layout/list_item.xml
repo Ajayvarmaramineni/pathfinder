@@ -1,11 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Shared list row: bold title, grey subtitle, arrow on the right -->
+<!-- Shared list row: round icon or initials, bold title, grey subtitle, arrow when the row opens something -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:gravity="center_vertical"
     android:minHeight="64dp"
     android:paddingVertical="10dp">
+
+    <ImageView
+        android:id="@android:id/icon"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/badge"
+        android:importantForAccessibility="no"
+        android:padding="8dp"
+        android:tint="@color/wpi_red" />
+
+    <TextView
+        android:id="@+id/initials"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/badge"
+        android:gravity="center"
+        android:importantForAccessibility="no"
+        android:textColor="@color/wpi_red"
+        android:textStyle="bold" />
 
     <LinearLayout
         android:layout_width="0dp"
@@ -25,15 +46,17 @@
             android:id="@android:id/text2"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
             android:textColor="@color/text_grey"
             android:textSize="14sp" />
     </LinearLayout>
 
     <ImageView
+        android:id="@+id/arrow"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:importantForAccessibility="no"
-        android:src="@drawable/ic_chevron_right"
         android:tint="@color/text_grey" />
 
 </LinearLayout>

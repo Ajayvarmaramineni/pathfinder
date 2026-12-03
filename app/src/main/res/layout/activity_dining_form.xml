@@ -11,10 +11,8 @@
         android:orientation="vertical">
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/dining_name_label"
-            android:textSize="14sp" />
+            style="@style/DetailMeta"
+            android:text="@string/dining_name_label" />
 
         <EditText
             android:id="@+id/edit_dining_name"
@@ -26,10 +24,8 @@
             android:layout_marginBottom="12dp" />
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/building_label"
-            android:textSize="14sp" />
+            style="@style/DetailMeta"
+            android:text="@string/building_label" />
 
         <Spinner
             android:id="@+id/building_dropdown"
@@ -38,10 +34,8 @@
             android:layout_marginBottom="12dp" />
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/description_label"
-            android:textSize="14sp" />
+            style="@style/DetailMeta"
+            android:text="@string/description_label" />
 
         <EditText
             android:id="@+id/edit_dining_description"
@@ -54,10 +48,8 @@
             android:layout_marginBottom="12dp" />
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/website_url_label"
-            android:textSize="14sp" />
+            style="@style/DetailMeta"
+            android:text="@string/website_url_label" />
 
         <EditText
             android:id="@+id/edit_dining_website"
@@ -69,47 +61,40 @@
             android:layout_marginBottom="12dp" />
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/last_verified_label"
-            android:textSize="14sp" />
+            style="@style/DetailMeta"
+            android:text="@string/last_verified_label" />
 
         <Button
             android:id="@+id/btn_pick_date"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/pick_date"
+            style="@style/LinkButton"
+            android:drawableStart="@drawable/ic_calendar"
             android:layout_marginBottom="16dp" />
 
+        <!-- Delete only shows when editing; it takes the left side and pushes Cancel / Save right -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="end"
             android:orientation="horizontal">
 
             <Button
-                android:id="@+id/btn_cancel_dining"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginEnd="4dp"
-                android:text="@string/cancel" />
-
-            <Button
                 android:id="@+id/btn_delete_dining"
+                style="@style/LinkButton"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:layout_marginStart="4dp"
-                android:layout_marginEnd="4dp"
+                android:gravity="start|center_vertical"
                 android:text="@string/delete"
                 android:visibility="gone" />
 
             <Button
+                android:id="@+id/btn_cancel_dining"
+                style="@style/LinkButton"
+                android:text="@string/cancel" />
+
+            <Button
                 android:id="@+id/btn_save_dining"
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="4dp"
                 android:text="@string/save" />
         </LinearLayout>
 

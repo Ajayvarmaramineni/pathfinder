@@ -31,10 +31,12 @@ public abstract class SQLCommand {
             JOIN Faculty f ON f.faculty_id = fd.faculty_id WHERE d.name = ? ORDER BY f.name""";
     // Q4 and Q8 Spinner: departments
     public static final String DEPARTMENTS = "SELECT name FROM Department ORDER BY name";
+    // Faculty card (? = faculty name)
+    public static final String FACULTY_DETAIL = "SELECT title, office, email, phone, profile_url FROM Faculty WHERE name = ?";
 
     // Q5 course detail, prerequisites and other codes (?1 = any code of the course)
     public static final String Q5 = """
-            SELECT c.course_code, c.title, c.catalog_level, c.credits_or_units, c.prerequisite_text,
+            SELECT c.course_code, c.title, c.catalog_level, c.credits_or_units, c.description, c.prerequisite_text,
                    (SELECT group_concat(cc.course_code, ', ') FROM CourseCode cc WHERE cc.course_id = c.course_id) AS also_listed_as
             FROM Course c
             WHERE c.course_code = ?1 OR c.course_id IN (SELECT course_id FROM CourseCode WHERE course_code = ?1)""";
@@ -53,10 +55,13 @@ public abstract class SQLCommand {
             SELECT 'Office', o.name, l.name, l.address FROM Office o JOIN Location l ON l.location_id = o.location_id
             ORDER BY 2""";
 
-    // Q8 programs of a department (? = department name)
+    // Q8 programs of a department at one level (?1 = department name, ?2 = 'Undergraduate' or 'Graduate')
     public static final String Q8 = """
             SELECT p.name, p.degree_type, p.catalog_level FROM Program p JOIN Department d ON d.department_id = p.department_id
-            WHERE d.name = ? ORDER BY p.catalog_level, p.name""";
+            WHERE d.name = ?1 AND p.catalog_level = ?2 ORDER BY p.name""";
+    // Program detail above its Q1 requirements (? = program name)
+    public static final String PROGRAM_DETAIL =
+            "SELECT degree_type, catalog_level, description, ifnull(website_url, catalog_url) FROM Program WHERE name = ?";
 
     // Q9 project centers in a term (? = term)
     public static final String Q9 = """
@@ -103,17 +108,19 @@ public abstract class SQLCommand {
     public static final String RESEARCH_CATEGORIES =
             "SELECT DISTINCT category FROM ResearchCenter WHERE category IS NOT NULL ORDER BY category";
 
-    // Q15 keyword search across 8 tables (?1 = '%keyword%')
+    // Q15 keyword search across 8 tables (?1 = '%keyword%'); "opens" is what tapping the result opens
     public static final String Q15 = """
-            SELECT 'Program' AS type, name AS result, degree_type AS detail FROM Program WHERE name LIKE ?1
-            UNION ALL SELECT 'Course', course_code || ' ' || title, catalog_level FROM Course
+            SELECT 'Program' AS type, name AS result, degree_type AS detail, name AS opens FROM Program WHERE name LIKE ?1
+            UNION ALL SELECT 'Course', course_code || ' ' || title, catalog_level, course_code FROM Course
                       WHERE title LIKE ?1 OR course_code LIKE ?1 OR course_id IN (SELECT course_id FROM CourseCode WHERE course_code LIKE ?1)
-            UNION ALL SELECT 'Faculty', name, title FROM Faculty WHERE name LIKE ?1 OR title LIKE ?1
-            UNION ALL SELECT 'Project Center', name, location_label FROM ProjectCenter WHERE name LIKE ?1 OR description LIKE ?1
-            UNION ALL SELECT 'Research Center', name, category FROM ResearchCenter WHERE name LIKE ?1 OR description LIKE ?1
-            UNION ALL SELECT 'Building', name, address FROM Location WHERE name LIKE ?1
-            UNION ALL SELECT 'Dining', d.name, l.name FROM DiningLocation d JOIN Location l ON l.location_id = d.location_id
+            UNION ALL SELECT 'Faculty', name, title, name FROM Faculty WHERE name LIKE ?1 OR title LIKE ?1
+            UNION ALL SELECT 'Project Center', name, location_label, name FROM ProjectCenter WHERE name LIKE ?1 OR description LIKE ?1
+            UNION ALL SELECT 'Research Center', name, category, website_url FROM ResearchCenter WHERE name LIKE ?1 OR description LIKE ?1
+            UNION ALL SELECT 'Building', name, address, name FROM Location WHERE name LIKE ?1
+            UNION ALL SELECT 'Dining', d.name, l.name, l.name FROM DiningLocation d JOIN Location l ON l.location_id = d.location_id
                       WHERE d.name LIKE ?1 OR d.description LIKE ?1""";
+    // Q15 with the result-type filter (?2 = a type, or '%' for all)
+    public static final String Q15_BY_TYPE = "SELECT * FROM (" + Q15 + ") WHERE type LIKE ?2";
 
     // Q16 halls of a housing type (? = housing type)
     public static final String Q16 = """
@@ -135,13 +142,13 @@ public abstract class SQLCommand {
 
     // Q19 dining spots not verified since a date (? = 'yyyy-MM-dd' from the DatePicker)
     public static final String Q19 = """
-            SELECT d.name AS dining, l.name AS building, d.last_verified
+            SELECT d.dining_id, d.name AS dining, l.name AS building, d.last_verified
             FROM DiningLocation d JOIN Location l ON l.location_id = d.location_id
             WHERE d.last_verified < ? ORDER BY d.last_verified, d.name""";
 
     // Q20 courses under a subject, including cross-listed ones (?1 = subject code, e.g. 'DS')
     public static final String Q20 = """
-            SELECT c.course_code AS code, c.title, c.catalog_level, 'Primary' AS listing FROM Course c
+            SELECT c.course_code AS code, c.title, c.catalog_level, NULL AS listing FROM Course c
             WHERE c.course_code LIKE ?1 || ' %'
             UNION ALL
             SELECT cc.course_code, c.title, c.catalog_level, 'Cross-listed with ' || c.course_code
@@ -154,13 +161,13 @@ public abstract class SQLCommand {
             UNION SELECT substr(course_code, 1, instr(course_code, ' ') - 1) FROM CourseCode ORDER BY 1""";
     public static final String LOCATIONS = "SELECT location_id, name FROM Location ORDER BY name";
     public static final String BUILDINGS = "SELECT name FROM Location ORDER BY name";
-    public static final String BUILDING_DETAIL = "SELECT address, website_url FROM Location WHERE name = ?";
+    public static final String BUILDING_DETAIL = "SELECT address, description, website_url FROM Location WHERE name = ?";
     public static final String RESOURCE_CATEGORIES = "SELECT DISTINCT category FROM Resource WHERE category IS NOT NULL AND category != '' ORDER BY category";
     public static final String HOUSING_TYPES = "SELECT DISTINCT housing_type FROM ResidenceHall ORDER BY housing_type";
 
     // Dining maintenance form (last_verified comes from the DatePicker)
-    public static final String DINING_SPOTS =
-            "SELECT dining_id, name, location_id, description, website_url, last_verified FROM DiningLocation ORDER BY name";
+    public static final String DINING_SPOT =
+            "SELECT name, location_id, description, website_url, last_verified FROM DiningLocation WHERE dining_id = ?";
     public static final String INSERT_DINING =
             "INSERT INTO DiningLocation (name, location_id, description, website_url, last_verified) VALUES (?,?,?,?,?)";
     public static final String UPDATE_DINING =

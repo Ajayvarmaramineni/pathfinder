@@ -15,27 +15,17 @@
         android:id="@+id/keyword"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:drawableStart="@drawable/ic_search"
+        android:drawablePadding="8dp"
+        android:drawableTint="@color/text_grey"
         android:hint="@string/research_keyword_hint"
+        android:imeOptions="actionDone"
         android:importantForAutofill="no"
         android:inputType="text" />
-
-    <Button
-        android:id="@+id/show_btn"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/show_result" />
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingTop="8dp"
-        android:text="@string/tap_research_hint"
-        android:textColor="@android:color/darker_gray" />
 
     <ListView
         android:id="@+id/results"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_height="match_parent" />
 
 </LinearLayout>

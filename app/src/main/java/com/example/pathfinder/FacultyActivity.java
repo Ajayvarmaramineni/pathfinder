@@ -1,56 +1,46 @@
 package com.example.pathfinder;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.database.Cursor;
 import android.os.Bundle;
-import android.widget.ArrayAdapter;
-import android.widget.HorizontalScrollView;
-import android.widget.Spinner;
-import android.widget.Toast;
+import android.widget.ListView;
 
 import com.example.pathfinder.constant.SQLCommand;
 import com.example.pathfinder.util.DBOperator;
-import com.example.pathfinder.view.TableView;
+import com.example.pathfinder.util.TwoLineList;
+import com.example.pathfinder.util.Ui;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class FacultyActivity extends Activity {
 
-    private Spinner deptSpinner;
-    private HorizontalScrollView results;
+    private List<String[]> faculty;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_faculty);
+        ListView list = findViewById(R.id.list);
+        DBOperator db = DBOperator.getInstance(this);
 
-        deptSpinner = findViewById(R.id.department_spinner);
-        results = findViewById(R.id.results);
-
-        loadDepartments();
-
-        findViewById(R.id.show_faculty_btn).setOnClickListener(v -> showFaculty());
+        list.setOnItemClickListener((parent, view, position, id) -> showCard(this, faculty.get(position)[0]));
+        // Q4: the department's faculty, each with their initials where a photo would go
+        Ui.fill(findViewById(R.id.department_spinner), db.execQuery(SQLCommand.DEPARTMENTS),
+                department -> faculty = TwoLineList.show(this, list, db.execQuery(SQLCommand.Q4, department),
+                        c -> TwoLineList.initials(c.getString(0)), 0, 1, 3));
     }
 
-    private void loadDepartments() {
-        Cursor c = DBOperator.getInstance(this).execQuery(SQLCommand.DEPARTMENTS);
-        List<String> list = new ArrayList<>();
-        while (c.moveToNext()) {
-            list.add(c.getString(0));
-        }
+    // A faculty member's title, office, email and phone, with buttons to email them or open their WPI profile
+    static void showCard(Activity activity, String name) {
+        Cursor c = DBOperator.getInstance(activity).execQuery(SQLCommand.FACULTY_DETAIL, name);
+        c.moveToFirst();
+        String email = c.getString(2), profile = c.getString(4);
+        AlertDialog.Builder card = new AlertDialog.Builder(activity).setTitle(name)
+                .setMessage(Ui.join("\n", c.getString(0), c.getString(1), email, c.getString(3)))
+                .setNeutralButton(R.string.profile, (dialog, which) -> Ui.open(activity, profile));
+        if (email != null) card.setPositiveButton(R.string.email, (dialog, which) -> Ui.open(activity, "mailto:" + email));
         c.close();
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, list);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        deptSpinner.setAdapter(adapter);
-    }
-
-    private void showFaculty() {
-        if (deptSpinner.getSelectedItem() == null) return;
-        String dept = deptSpinner.getSelectedItem().toString();
-        Cursor cursor = DBOperator.getInstance(this).execQuery(SQLCommand.Q4, dept);
-        Toast.makeText(this, getString(R.string.row_count, cursor.getCount()), Toast.LENGTH_SHORT).show();
-        results.removeAllViews();
-        results.addView(new TableView(this, cursor));
+        card.show();
     }
 }

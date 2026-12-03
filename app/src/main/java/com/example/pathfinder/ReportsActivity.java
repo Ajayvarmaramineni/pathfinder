@@ -8,7 +8,6 @@ import android.widget.AdapterView;
 import android.widget.EditText;
 import android.widget.HorizontalScrollView;
 import android.widget.Spinner;
-import android.widget.Toast;
 
 import com.example.pathfinder.constant.SQLCommand;
 import com.example.pathfinder.util.DBOperator;
@@ -33,25 +32,28 @@ public class ReportsActivity extends Activity {
         input = findViewById(R.id.input);
         results = findViewById(R.id.results);
 
-        // The input box only shows for queries that take a value
+        // Each pick runs its report; the course code box only shows for the one that takes a value
         spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 input.setVisibility(QUERIES[position].contains("?") ? View.VISIBLE : View.GONE);
+                showResult();
             }
 
             @Override
             public void onNothingSelected(AdapterView<?> parent) {
             }
         });
-        findViewById(R.id.show_btn).setOnClickListener(v -> showResult());
+        input.setOnEditorActionListener((v, action, event) -> {
+            input.post(this::showResult); // after the keyboard closes; the new table would take its focus first
+            return false;
+        });
     }
 
     private void showResult() {
         String sql = QUERIES[spinner.getSelectedItemPosition()];
         String[] args = sql.contains("?") ? new String[]{input.getText().toString().trim().toUpperCase(Locale.ROOT)} : null;
         Cursor cursor = DBOperator.getInstance(this).execQuery(sql, args);
-        Toast.makeText(this, getString(R.string.row_count, cursor.getCount()), Toast.LENGTH_SHORT).show();
         results.removeAllViews();
         results.addView(new TableView(this, cursor));
     }

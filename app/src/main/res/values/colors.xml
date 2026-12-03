@@ -2,6 +2,7 @@
 <resources>
     <color name="wpi_red">#AC2B37</color>
     <color name="wpi_red_dark">#7D1F28</color>
+    <color name="red_tint">#F8E5E7</color>
     <color name="text_grey">#757575</color>
     <color name="line">#E0E0E0</color>
     <color name="row_alt">#F6F6F6</color>
